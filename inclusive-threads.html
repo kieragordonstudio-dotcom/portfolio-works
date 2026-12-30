@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclusive Threads · V5 · Kiera Gordon</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#78020c;--stock:#e1dcda;--serif:"Times New Roman",Georgia,serif}
+html{background:var(--stock);color:var(--ink)}
+body{margin:0;font:clamp(13px,1vw,18px)/1.46 "SFMono-Regular","Courier New",monospace;letter-spacing:-.025em}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;min-height:42px;text-align:left;cursor:pointer;text-underline-offset:5px;touch-action:manipulation}
+button:hover,button[aria-current=true],button[aria-pressed=true],.link{text-decoration:underline;text-decoration-thickness:1px}
+button:focus-visible,canvas:focus-visible{outline:2px solid;outline-offset:2px}
+[hidden]{display:none!important}
+main{padding:1.2svh 3.7vw;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
+header,footer,nav,#voice,#reading,#controls,#parts,#tools,#steps,#trail{display:flex;align-items:center;justify-content:space-between;gap:1.3vw}
+header,footer,small,figcaption{font-size:clamp(11px,.94vw,15px);letter-spacing:.015em}
+header{border-bottom:1px solid}footer{border-top:1px solid}
+header button,nav button,footer button{white-space:nowrap}
+nav{gap:2.1vw}#audio[aria-pressed=true]{text-decoration:none}
+#studio{display:flex;flex-direction:column;flex:1}
+#folio{flex:1;isolation:isolate;position:relative;min-height:max(61svh,470px);margin-top:1.9vh}
+#scene,#intro,#archive,#actor,#cover,#proof{position:absolute}
+#scene{left:25%;width:54%;height:100%}
+#scene:has(#cover[hidden]):before{content:"";position:absolute;bottom:1%;width:46%;left:27%;height:7%;background:radial-gradient(ellipse,rgba(50,25,18,.26),transparent 69%);filter:blur(5px);z-index:-1}
+#dress{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#dress:active{cursor:grabbing}
+#cover{inset:0;overflow:hidden;pointer-events:none}
+img{display:block;width:100%;height:100%;object-fit:contain}
+#photo{object-fit:cover;object-position:50% 52%}
+#intro{top:48%;transform:translateY(-50%);left:0;width:24%;z-index:2;pointer-events:none}
+#intro button{pointer-events:auto}
+h1,h2{font:italic 400 clamp(45px,min(5.2vw,9vh),110px)/.93 var(--serif);letter-spacing:-.063em;margin:.24em 0 .3em;text-wrap:balance}
+p{font-size:clamp(13px,1.08vw,21px);line-height:1.5;max-width:37ch;text-wrap:pretty;margin:.9em 0}
+#heading{font-size:clamp(40px,min(4.75vw,8.5vh),95px)}
+#folio[data-active=false] #heading{font-size:clamp(52px,min(7.7vw,13.2vh),174px);margin:.16em 0 .22em}
+#folio[data-active=false] #intro{width:33%}
+#folio[data-active=false] #scene{left:34%;width:45%}
+#folio[data-active=false] #story{max-width:30ch}
+#start,#why{display:block;font-weight:bold}
+#evidence{display:block;text-decoration:none}
+#sample{display:block;position:relative;width:min(100%,30vh);height:clamp(85px,19vh,245px);margin:.7em 0;cursor:zoom-in}
+#sample img{object-fit:cover;object-position:center 49%}
+#sample[data-i="1"] img{object-position:center 58%}
+#actor{inset:0;z-index:4;pointer-events:none}
+#actor>*{position:absolute}#fetch,#metalArm,#greet{z-index:5}#greet{pointer-events:auto}
+#sole{background:radial-gradient(ellipse,rgba(50,25,18,.28),transparent 70%);filter:blur(3px)}
+#subtitle{height:clamp(44px,6.5vh,90px);display:grid;place-items:center;text-align:center}
+#line{font:italic 400 clamp(18px,1.75vw,34px)/1.04 var(--serif);letter-spacing:-.035em;max-width:73ch}
+#controls,#reading,#steps{padding-bottom:.85vh;min-height:53px}
+#tools button{min-width:32px;text-align:center}
+#left,#right{font-size:22px}
+#parts,#trail{gap:2.4vw}
+#play{min-width:15ch}
+#archive,#proof{inset:0}
+#notes,#proofText{position:absolute;left:0;width:26%;top:48%;transform:translateY(-50%);z-index:2}
+figure{margin:0;position:absolute;left:30%;width:50%;height:100%;display:flex;flex-direction:column}
+#zoom,#proofZoom{position:relative;display:block;width:100%;flex:1;overflow:hidden;cursor:zoom-in}
+#zoom img,#proofZoom img{position:absolute;inset:0;width:100%;height:100%}
+figcaption{padding:10px 0 0;text-align:center}
+#extras{position:absolute;right:0;width:17%;top:6%}
+#extras button{display:block}
+#extras h2{font-size:clamp(24px,2.5vw,55px)}
+#extras p{font-size:clamp(12px,.98vw,18px)}
+#archive[data-page="1"] figure{left:32%;width:50%}
+#archive[data-page="1"] #title{font-size:clamp(56px,7vw,128px)}
+#archive[data-page="1"] #art{object-fit:cover;object-position:65% 50%}
+#archive[data-page="2"] #zoom,#archive[data-page="6"] #zoom{background:white}
+#archive[data-page="3"] #notes,#archive[data-page="4"] #notes{inset:0 auto auto 0;transform:none;width:27%}
+#archive[data-page="3"] #title,#archive[data-page="4"] #title{font-size:clamp(36px,4.2vw,86px)}
+#archive[data-page="3"] figure,#archive[data-page="4"] figure{width:51%;height:100%;left:29%}
+#zoom.front img,#zoom.back img,#proofZoom.front img,#proofZoom.back img{width:200%}
+#zoom.back img,#proofZoom.back img{left:-100%}
+#zoom.second,#proofZoom.second,#proofZoom.reverse{width:17.5svh;max-width:100%;margin:auto}
+#zoom.second img,#proofZoom.second img,#proofZoom.reverse img{width:1040%;left:-166%}
+#proofZoom.reverse img{left:-661%}
+#extras .look{display:inline-block;margin-right:1.15vw}
+#extras .look:last-child{margin:0}
+#archive[data-page="5"] figure{left:29%;width:23%}
+#archive[data-page="5"] #extras{top:0;left:52%;width:28%;height:96%}
+#extras .finished{height:100%;width:100%;cursor:zoom-in}
+#extras .finished img{object-fit:cover}
+#archive[data-page="7"] figure{left:0;width:77%;height:100%}
+#archive[data-page="7"] #art{object-fit:cover}
+#archive[data-page="7"] #art.portrait{object-fit:contain}
+#archive[data-page="7"] #notes{top:3%;left:79.5%;width:20.5%;transform:none}
+#archive[data-page="7"] #title{font-size:clamp(38px,4.7vw,97px)}
+#archive[data-page="7"] #copy{font-size:13px}
+#archive[data-page="7"] figcaption{position:absolute;right:1.4em;bottom:1.2em;background:var(--stock);padding:.45em .7em;pointer-events:none}
+#archive[data-page="7"] #extras{display:none}
+#archive[data-page="8"] figure{width:51%}
+#proofText{width:29%}
+#question{font-size:clamp(41px,min(5.3vw,8.8vh),105px);outline:0}
+#proofZoom{position:absolute;left:33%;width:47%;height:94%}
+#proofZoom.second,#proofZoom.reverse{left:56%;transform:translateX(-50%)}
+#proofZoom.full img{object-fit:cover;object-position:64% center}
+#folioNote{position:absolute;bottom:0;left:33%;width:47%;text-align:center}
+#proofZoom.flats{background:#fff}
+#proofZoom.flats img{width:200%;height:200%;inset:auto}
+#proofZoom.shoulder img{left:-21%;top:-13%}
+#proofZoom.skirt img{left:-21%;top:-90%}
+#proofZoom.silk img{left:-81%;top:-90%}
+#proofZoom.close img{object-fit:contain}
+#detail{padding:0;border:0;max-width:96vw;max-height:96svh;background:var(--stock);color:inherit;overflow:auto}
+#detail::backdrop{background:rgba(50,25,18,.66)}
+#detail img{width:auto;height:auto;min-width:min(76vw,800px);cursor:zoom-out}
+#detail button{position:fixed;top:2svh;right:2vw;padding:0 1em;background:var(--stock)}
+#folio[data-reveal=true] #intro{left:80%;width:19%}
+#folio[data-reveal=true] #heading{font-size:clamp(40px,5vw,92px)}
+#folio[data-reveal=true] #scene{left:0;width:77%}
+#folio[data-reveal=true] #why{display:none}
+#cover:not([hidden]),#proof:not([hidden]),#archive:not([hidden]){animation:lift .48s ease-out both}
+@keyframes lift{from{opacity:.01;clip-path:inset(0 0 9%)}to{opacity:1;clip-path:inset(0)}}
+@media(max-width:1080px){header>span{display:none}#extras .look{margin-right:1vw}#heading{font-size:4.6vw}#archive #title{font-size:4.65vw}p{font-size:13px}#intro #story{font-size:12px}#proofText{width:31%}}
+@media(max-width:780px){
+ main{padding:0 4.45vw 1vh;min-height:100svh}
+ header,footer{flex-wrap:wrap;gap:0}
+ header>span{display:block;font-size:10px}
+ header:has(#return:not([hidden]))>span{display:none}
+ header button{min-height:35px}
+ nav{order:3;width:100%;gap:0;font-size:clamp(10px,2.85vw,14px)}
+ #voice{gap:13px}#voice button{min-width:25px}
+ #folio{margin-top:10px;min-height:495px}
+ #intro,#folio[data-active=false] #intro,#folio[data-reveal=true] #intro{inset:0 0 auto;width:100%;transform:none}
+ #heading,#folio[data-active=false] #heading,#folio[data-reveal=true] #heading{font-size:clamp(33px,9.3vw,54px);margin:.08em 0 .16em}
+ #folio[data-active=false] #heading{font-size:clamp(35px,10.8vw,68px)}
+ #intro small{display:none}#intro #story{max-width:72%;font-size:12px;line-height:1.32;margin:.45em 0}
+ #folio[data-active=false] #story,#folio[data-reveal=true] #story{max-width:100%}
+ #sample{position:absolute;top:13px;right:0;width:24%;height:98px;margin:0}
+ #start,#why,#evidence{display:inline-block;font-size:12px;min-height:35px;margin-right:12px}
+ #scene,#folio[data-active=false] #scene,#folio[data-reveal=true] #scene{left:-4%;width:81%;top:149px;height:calc(100% - 149px)}
+ #folio[data-active=false] #scene{top:127px;left:0;width:74%;height:calc(100% - 127px)}
+ #folio[data-reveal=true] #scene{width:100%;top:133px;height:calc(100% - 133px);left:0}
+ #subtitle{height:54px}
+ #line{font-size:17px}
+ #reading,#controls,#steps{flex-wrap:wrap;gap:0;font-size:12px;padding:0}
+ #reading button,#steps button,#controls button{min-height:39px}
+ #parts,#trail{width:100%;order:-1;justify-content:space-between;gap:0;border-bottom:1px solid}
+ #tools{gap:1vw}#tools button{min-width:27px}
+ #reading{display:grid;grid-template-columns:1fr 1fr}
+ #reading button:nth-child(even){text-align:right}
+ footer{font-size:10px}#credit{order:3;width:100%}
+ #archive,#proof{display:flex;flex-direction:column;gap:5px}
+ #archive #notes,#archive[data-page] #notes,#proofText{position:static;width:100%;transform:none}
+ #archive[data-page] #title,#question{font-size:clamp(29px,7.65vw,45px);margin:.16em 0}
+ #copy,#archive[data-page="7"] #copy,#reason{font-size:12px;line-height:1.32;max-width:100%;margin:.55em 0 .15em}
+ #action,#advance{font-size:12px;min-height:33px}
+ #archive[data-page] figure,#proof #proofZoom{position:relative;inset:auto;height:auto;flex:1;width:76%;min-height:0;transform:none}
+ #archive[data-page="1"] #art{object-fit:contain}
+ #proof #proofZoom.second,#proof #proofZoom.reverse,#archive #zoom.second{width:min(25%,9.5svh);margin-left:24%}
+ #folioNote,figcaption{position:static;font-size:10px;max-width:75%;text-align:left;width:100%;padding-top:3px}
+ #extras{top:auto;right:0;bottom:30%;width:21%}
+ #extras h2,#extras p{display:none}
+ #extras button{min-height:36px;font-size:11px}
+ #archive[data-page="3"] figure,#archive[data-page="4"] figure{width:100%;margin-bottom:110px}
+ #archive[data-page="3"] #extras,#archive[data-page="4"] #extras{left:0;width:70%;bottom:15px}
+ #extras .look{width:21%}
+ #archive[data-page="5"] figure{width:34%}
+ #archive[data-page="5"] #extras{left:35%;width:36%;height:54%;top:38%}
+ #archive[data-page="5"] #zoom.second{width:72%;margin:auto}
+ #archive[data-page="7"] figure{width:100%}
+ #archive[data-page="7"] #copy{display:none}
+ #archive[data-page="7"] #notes{display:grid;grid-template-columns:1fr auto;align-items:center}
+ #archive[data-page="7"] small{grid-column:span 2}
+ #archive[data-page="7"] figcaption{left:0;right:auto;bottom:0;font-size:10px;max-width:72%}
+ #archive[data-page="8"] #extras{width:23%;bottom:39%}
+ #proofZoom.flats img{max-width:none}#proofZoom.full img{object-fit:contain}
+}
+@media(max-width:360px){#folio{min-height:520px}#scene{top:168px;height:calc(100% - 168px)}#question{font-size:27px}#trail{font-size:11px}nav{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#zoom.single{width:min(17.5svh,100%);margin:auto}#zoom.single img{width:1040%}
+#proofZoom.second img,#zoom.second img{left:-165%}
+#proofZoom.reverse img{left:-663%}
+#folio[data-reveal=true] #intro{top:4%;transform:none}
+#archive[data-page="7"] #art.landscape,#folio[data-reveal=true] #photo{object-fit:contain}
+#folio[data-active=false] #photo{object-position:50% 40%}
+@media(max-width:780px){
+#folio[data-reveal=true] #intro{top:0}
+#zoom.single{width:min(10svh,32%)}
+#archive[data-page="3"] #extras,#archive[data-page="4"] #extras{bottom:0}
+#archive[data-page="5"] #zoom.single{width:72%}
+#archive[data-page="7"] #art.landscape,#folio[data-reveal=true] #photo{object-fit:cover}
+#archive[data-page="7"] #art.landscape{object-position:62% center}
+}
+
+button{-webkit-tap-highlight-color:transparent}
+#proofZoom.flats{background:transparent}
+#proofZoom.flats img{inset:auto}
+#archive[data-page="5"] #extras{height:93%}
+#archive[data-page="5"] #extras .finished img{object-position:53% center}
+#archive[data-page="5"] #extras .finished img[src]{object-fit:contain}
+#archive[data-page="5"] #extras .finished img[alt^="Look"],#archive[data-page="5"] #extras .finished img[alt^="Seated"]{object-fit:cover}
+#archive[data-page="5"] #extras .finished img[alt^="Seated"]{object-position:74% center}
+@media(max-width:780px){
+ #archive[data-page="5"] #extras{height:55%;top:37%}
+ #archive[data-page="3"] #extras button:not(.look),#archive[data-page="4"] #extras button:not(.look){display:inline-block;margin-right:9px}
+ #archive[data-page="3"] figure,#archive[data-page="4"] figure{margin-bottom:83px}
+ #archive[data-page="3"] #zoom.single,#archive[data-page="4"] #zoom.single{width:31%}
+ #folio[data-active=true] #evidence{margin-right:0}
+ #sample{top:4px;height:84px}
+ #intro #story{min-height:48px}
+ #folio[data-active=false] #intro #story{min-height:0}
+ #folio[data-active=true] #scene{top:155px;height:calc(100% - 155px)}
+ #folio[data-reveal=true] #scene{top:139px;height:calc(100% - 139px)}
+ #archive[data-page="5"] #extras .finished img[alt^="Seated"]{object-position:74% center}
+ #archive[data-page="7"] #art.landscape[alt^="Seated"]{object-position:76% center}
+}
+@media(max-width:365px){#folio[data-active=true] #scene{top:172px;height:calc(100% - 172px)}#intro #story{min-height:58px}}
+/* One continuous runway for the dimensional study and original plates. */
+#folio[data-page="9"] #scene{position:absolute;pointer-events:none;z-index:-1}
+#folio[data-page="9"] #scene:before{display:none}
+#folio[data-page="9"] #scene #cover{animation:none}
+#folio[data-page="9"] #proof{animation:none}
+#folio #proof #proofZoom{position:absolute;inset:0 auto auto 30%;width:50%;height:91%;overflow:hidden;touch-action:pan-y;cursor:ew-resize}
+#proofZoom img.plate{position:absolute;max-width:none;inset:auto;pointer-events:none;user-select:none;will-change:transform,opacity}
+#proofImg{display:none}
+#folioNote{bottom:4.6%;width:50%;left:30%;font-size:clamp(10px,.9vw,14px);pointer-events:none}
+#sweep{position:absolute;bottom:-6px;left:30%;width:50%;margin:0;appearance:none;cursor:ew-resize;background:transparent;height:30px;color:var(--ink)}
+#sweep::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
+#sweep::-webkit-slider-thumb{appearance:none;margin-top:-9px;background:var(--ink);height:19px;width:5px}
+#sweep::-moz-range-thumb{width:5px;height:19px;border:0;border-radius:0;background:var(--ink)}
+#sweep::-moz-range-track{background:var(--ink);height:1px}
+#tour{display:block;font-size:12px}
+#advance{display:block}
+#trail{gap:2vw}
+#steps{border-top:1px solid rgba(120,2,12,.24)}
+#folio[data-page="9"][data-result=true] #actor,#folio[data-page="7"] #actor,#folio[data-reveal=true] #actor{opacity:0;transform:translateX(15%);transition:opacity .38s ease-out,transform .68s cubic-bezier(.45,0,.55,1)}
+#folio[data-page="9"][data-result=true] #greet,#folio[data-page="7"] #greet,#folio[data-reveal=true] #greet{pointer-events:none}
+#actor{transition:opacity .44s,transform .55s}
+#folio[data-reveal=true] #intro{opacity:0;pointer-events:none}
+#folio[data-reveal=true] #intro button{visibility:hidden}
+#folio[data-reveal=true] #scene{inset:0;width:100%;height:100%}
+#folio[data-reveal=true] #photo{object-fit:contain}
+#archive[data-page="7"] figure{width:81%}
+#archive[data-page="7"] #notes{left:82%;width:18%;top:auto;bottom:3%}
+#archive[data-page="7"] #notes p{display:none}
+#archive[data-page="7"] #action{font-size:12px}
+#archive[data-page="7"] #zoom{background:none}
+#archive[data-page="7"] figcaption{background:none;padding:0;right:auto;left:0;bottom:0;position:static}
+#archive[data-page="7"] #art{animation:still .75s cubic-bezier(.4,0,.18,1)}
+@keyframes still{from{opacity:.14;transform:scale(1.02)}}
+#archive[data-page="4"] #zoom:not(.single){background:white}
+#folio #why{margin-top:1em}
+#folio #sample{height:16vh;max-width:27vh}
+#folio #evidence{font-size:12px}
+#folio #sample img{object-position:50% 53%}
+#folio[data-piece="1"] #sample img{object-position:74% 51%}
+#folio[data-active=false] #heading{margin-bottom:.31em}
+#intro #story{max-width:30ch}
+#studyLink{display:block;text-decoration:underline}
+#extras .look{min-width:25px}
+#folio #zoom:focus-visible,#folio #proofZoom:focus-visible{outline-offset:-2px}
+@media(max-width:780px){
+ #folio #proof #proofZoom{inset:auto auto 44px 0;top:var(--caption,183px);height:auto;width:78%;margin:0;transform:none}
+ #folio[data-page="9"][data-result=true] #proof #proofZoom{width:100%}
+ #proofText #advance,#proofText #tour{display:inline-block;font-size:12px;margin-right:1em;min-height:34px}
+ #folio #sweep{left:0;width:100%;bottom:-5px;height:28px}
+ #folio #folioNote{bottom:24px;position:absolute;left:0;width:100%;max-width:100%;font-size:10px}
+ #folio[data-reveal=true] #scene{inset:0;width:100%;height:100%}
+ #folio[data-reveal=true] #photo{object-fit:cover;object-position:50% center}
+ #folio #sample{top:0;height:86px;width:22%}
+ #folio #why{margin-top:0}
+ #folio #story{max-width:74%}
+ #folio[data-active=false] #story{max-width:100%}
+ #archive[data-page="7"] #notes{position:static;width:100%;margin-bottom:7px}
+ #archive[data-page="7"] figure{width:100%}
+ #archive[data-page="7"] figcaption{padding-top:9px}
+ #archive[data-page="7"] #art.landscape{object-fit:contain}
+ #archive[data-page="7"] #art[alt^="Look"]{object-fit:cover;object-position:center}
+ #archive[data-page="7"] #art[alt^="Seated"]{object-fit:cover;object-position:78% center}
+ #extras .look{min-width:25px}
+ #folio[data-page="8"] #extras{bottom:30%}
+ #folio[data-page="9"]{min-height:524px}
+}
+@media(max-width:370px){#folio #evidence{font-size:11px}}
+#comparison{position:absolute;inset:0 0 30px;pointer-events:none;--divide:48%}
+#earlier{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--divide)) 0 0);object-fit:contain}
+#divider{position:absolute;inset:0;height:100%;width:100%;appearance:none;margin:0;pointer-events:auto;background:transparent;cursor:ew-resize}
+#divider::-webkit-slider-runnable-track{height:100%;background:transparent}
+#divider::-webkit-slider-thumb{appearance:none;width:3px;height:100%;background:var(--ink);box-shadow:0 0 0 1px var(--stock)}
+#divider::-moz-range-thumb{width:3px;height:100%;border-radius:0;background:var(--ink);border:none}
+#comparison small{position:absolute;bottom:0;left:0;background:var(--stock);padding:5px}
+#comparison small:last-child{left:auto;right:0}
+#archive[data-page="8"] #extras button{min-height:35px}
+#archive[data-page="8"] #title{font-size:clamp(38px,min(4.9vw,8.1vh),98px)}
+#archive[data-page="8"] #copy{font-size:clamp(12px,1.03vw,18px)}
+#archive[data-page="7"] #notes{bottom:8%;left:79%;width:21%}
+#archive[data-page="7"] figure{width:76%}
+#archive[data-page="7"] #title{font-size:clamp(38px,4.45vw,82px)}
+#archive[data-page="7"] #extras{display:block;top:0;right:0;left:auto;width:21%;height:48%}
+#archive[data-page="7"] #extras img{object-fit:contain;object-position:left top}
+#archive[data-page="7"] #kicker{font-size:11px}
+#archive[data-page="7"] #art:not(.landscape){object-fit:contain}
+#archive[data-page="7"] #art.landscape{object-fit:contain}
+#archive[data-page="3"] #zoom.front,#archive[data-page="4"] #zoom:not(.single){cursor:pointer}
+#archive[data-page="4"] #zoom:not(.single){background:none}
+#studyHint{display:block;margin:.7em 0}
+#folio[data-page="9"][data-result=true] #proof #proofZoom{left:33%;width:65%}
+#folio[data-page="9"][data-result=true] #folioNote{left:33%;width:65%}
+#folio[data-page="9"][data-result=true] #sweep{left:33%;width:65%}
+#folio[data-active="true"] #heading{margin-bottom:.22em}
+#folio[data-active="true"] #why{margin:.25em 0}
+#folio #sample{margin:.3em 0}
+#folio[data-active="true"] #sample img{transition:transform .48s}
+#sample{overflow:hidden}
+#sample:hover img{transform:scale(1.075)}
+#controlLabel{display:none}
+#sweep:focus-visible,#divider:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
+#folio[data-page="9"] #proofText{z-index:2}
+#folio[data-page="9"] #reason{max-width:35ch}
+#archive[data-page="8"] #extras p{font-size:11px}
+#folio[data-page="9"] #scene,#folio[data-page="9"] #scene #photo{overflow:hidden}
+#folio[data-page="7"] ~ #subtitle{height:clamp(34px,5vh,70px)}
+#sweep{height:32px}
+#studio:has(#folio[data-page="9"]) #subtitle{position:relative;top:3px}
+#folio[data-page="9"] #proofZoom .plate{user-select:none}
+#archive[data-page="3"] #extras button:not(.look),#archive[data-page="4"] #extras button:not(.look){font-size:clamp(12px,1vw,16px)}
+#folio[data-page="9"] #tour{font-size:clamp(12px,1vw,16px)}
+@media(max-width:780px){
+ #archive[data-page="7"] #extras{display:none}
+ #archive[data-page="7"] #notes{position:static;width:100%}
+ #archive[data-page="7"] #title,#archive[data-page="8"] #title{font-size:clamp(28px,7.3vw,43px)}
+ #archive[data-page="7"] figure{width:100%}
+ #archive[data-page="7"] #art.landscape{object-fit:cover}
+ #archive[data-page="7"] #art[alt^="Look"]{object-position:50% center}
+ #archive[data-page="7"] #art[alt^="Seated"]{object-position:76% center}
+ #archive[data-page="8"] #extras{bottom:29%;width:22%}
+ #archive[data-page="8"] #extras button{font-size:11px;min-height:34px}
+ #archive[data-page="3"] #extras,#archive[data-page="4"] #extras{width:77%}
+ #archive[data-page="3"] #extras button:not(.look),#archive[data-page="4"] #extras button:not(.look){font-size:11px}
+ #archive[data-page="3"] #extras .look,#archive[data-page="4"] #extras .look{width:23%}
+ #folio[data-page="9"][data-result=true] #proof #proofZoom{left:0;width:100%}
+ #folio[data-page="9"][data-result=true] #sweep,#folio[data-page="9"][data-result=true] #folioNote{width:100%;left:0}
+ #folio[data-page="9"] #reason{max-width:100%}
+ #folio[data-page="9"] #tour{font-size:12px}
+ #folio #sample{margin:0}
+ #folio[data-active=true] #why{margin-right:12px}
+ #comparison small{font-size:10px}
+ #parts{gap:1vw}#tools{gap:1.1vw}
+ #left,#right{font-size:18px}
+ #controls #play{min-width:auto}
+ #intro #story{min-height:0;line-height:1.35}
+ #folio[data-active=true] #why{margin:0 10px 0 0}
+ #folio[data-active=true] #evidence{font-size:11px}
+ #folio[data-active=true] #story{min-height:51px}
+ #reading button{font-size:11.5px}
+ #footer{font-size:11px}
+ #folio[data-active=true] #intro:not([hidden]) #sample{height:80px}
+ #folio[data-page="9"] #sweep{bottom:-7px}
+}
+@media(max-width:355px){#folio[data-active=true] #story{min-height:63px}}
+@media(prefers-reduced-motion:reduce){#tour{display:none!important}}
+
+#folio[data-page="9"] #sweep,#folio[data-page="9"][data-result=true] #sweep{width:50%;left:30%}
+#folio #proof #proofZoom{transition:width .48s cubic-bezier(.22,.55,.13,1),left .48s cubic-bezier(.22,.55,.13,1)}
+#folio[data-page="9"][data-result=true] #proof #proofZoom,#folio[data-page="9"][data-result=true] #folioNote{left:30%;width:50%}
+#folio[data-page="9"] #question{font-size:clamp(37px,min(5vw,8.2vh),92px)}
+@media(max-width:780px){
+ #folio[data-page="9"][data-result=true] #proof #proofZoom,#folio[data-page="9"][data-result=true] #folioNote,#folio[data-page="9"] #sweep,#folio[data-page="9"][data-result=true] #sweep{width:100%;left:0}
+ #folio[data-page="9"] #question{font-size:clamp(28px,7.2vw,42px)}
+}
+#photo,#sample img{object-fit:contain}#cover{background:var(--stock)}</style>
+<body data-palette="blue">
+<main>
+<header><button id="return">← Fashion</button><span>Kiera Gordon &nbsp; / &nbsp; Fashion 04</span><nav aria-label="Inclusive Threads archive"><button data-go="0">3D study</button><button data-go="1">Development</button><button data-go="4">Line-up</button><button data-go="6">Cut</button><button data-go="8">Process</button></nav><div id="voice"><button id="audio" aria-label="Toggle sound">Sound on</button><button id="cc" aria-label="Subtitles" aria-pressed="false">CC</button></div></header>
+<section id="studio">
+<div id="folio">
+ <div id="scene"><canvas id="dress" aria-label="3D outfit. Left and right rotate, up and down open or close the selected piece." tabindex="0"></canvas><div id="cover"><img id="photo" alt="Kiera Gordon’s colour-blocked top and black skirt in the original line-up"></div></div>
+ <div id="intro"><small id="eyebrow">KIERA GORDON &nbsp; / &nbsp; 2023–24</small><h1 id="heading">Inclusive Threads</h1><p id="story">High street on the outside, adaptable on the inside.</p><button class="link" id="start">Start with Tilt →</button><button id="why" class="link">Show me why &#8599;</button><button id="sample"  hidden aria-label="Enlarge construction reference"><img alt=""></button><button id="evidence"  class="link">See the brief →</button></div>
+ <section id="archive" hidden>
+ <div id="notes"><small id="kicker"></small><h1 id="title"></h1><p id="copy"></p><button id="action" class="link"></button></div>
+ <figure><button id="zoom" aria-label="Enlarge original"><img id="art" alt=""></button><div id="comparison" hidden><img id="earlier" alt="Version 4 before the fabric study"><input type="range" id="divider" min="0" max="100" value="48" aria-label="Reveal version 4 over version 5"><small>V4</small><small>V5</small></div><figcaption></figcaption></figure><div id="extras"></div>
+ </section>
+ <section id="proof" hidden aria-label="Show me why">
+ <div id="proofText"><small id="lens"></small><h1 id="question" tabindex="-1"></h1><p id="reason"></p><button id="advance" class="link"></button><button id="tour">Pause</button></div>
+ <button id="proofZoom" aria-label="Enlarge source"><img id="proofImg" alt=""></button>
+ <input id="sweep" type="range" aria-label="Move between the garment, drawing, construction and photograph" min="0" max="3" step="0.01" value="0"><small id="folioNote"></small>
+ </section>
+ <div id="actor"><canvas id="ground" width="600" height="300"></canvas><div id="sole"></div>
+ 
+ <canvas id="fetch" width="650" height="598"></canvas><canvas id="metalArm" hidden></canvas><div hidden id="fingerTap"></div>
+ <button id="greet" aria-label="Ask Tilt to show the next detail" title="Ask Tilt to show the next detail"></button></div></div>
+<div id="subtitle"><span id="line" role="status" aria-live="polite"></span></div>
+ <div id="steps" hidden><button id="resume">&#8592; My garment</button><div id="trail"><button>01 Form</button><button>02 Design</button><button>03 Cut</button><button>04 Design</button></div><button id="another">Next detail &#8594;</button></div>
+<div id="reading"  hidden><button id="prev"></button><button id="change" class="link"></button><button id="next"></button><button id="back">Back to 3D ↗</button></div>
+ <div id="controls">
+ <button id="play" class="link">Start with Tilt →</button>
+ <div id="parts"><button data-part="0">01 Shoulder</button><button data-part="1">02 Skirt</button><button data-part="2">03 Silk</button></div>
+ <div id="tools"><button id="left" aria-label="Turn left">↶</button><button id="join">Pull apart</button><button id="right" aria-label="Turn right">↷</button><button id="plus" aria-label="Zoom in or out">Zoom</button></div>
+</div>
+</section>
+<footer><span>Inclusive Threads &nbsp; / &nbsp; 2023&ndash;24</span><span id="credit">AI-assisted 3D study · Approximate cut and drape</span><button id="guide">Ask Tilt ↗</button></footer>
+</main>
+<dialog id="detail"><img alt=""><button>Close ×</button></dialog>
+<script src="inclusive/three.js"></script>
+<script src="inclusive/sprites.js"></script>
+<script src="inclusive/tilt.js"></script>
+<script src="inclusive/model.js"></script>
+<script src="inclusive/study.js"></script>
+</body></html>
