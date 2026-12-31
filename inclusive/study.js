@@ -1,5 +1,5 @@
 const assets={"current.jpg": "inclusive/current.jpg", "flats.png": "inclusive/flats.png", "lineup.png": "inclusive/lineup.png", "prototype.jpg": "inclusive/prototype.jpg", "v4.jpg": "inclusive/v4.jpg"};const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const stage=$('#folio'),c=$('#dress'),cover=$('#cover'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
+const stage=$('#folio'),c=$('#dress'),cover=$('#cover'),reduce=location.search==='?still'?Object.assign(new EventTarget(),{matches:true}):matchMedia('(prefers-reduced-motion:reduce)')
 const clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,t)=>a+(b-a)*t
 let chapter=0,part=0,model,pts=[],state=[-.27,0,0,1,0],book=1,photoIndex=0
 let ticket=0,raf=0,automatic=false,shown=false,drag=null,ready=false,job=0
