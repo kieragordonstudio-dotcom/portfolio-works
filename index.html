@@ -1882,6 +1882,13 @@ html.kgQuiet *{scroll-behavior:auto!important;animation-duration:.001ms!importan
 #kgIndex .kgPref,#proof{font:15px/1.45 Manrope,Arial,sans-serif}
 #kgIndex .kgPref{display:inline-flex;align-items:center;gap:6px;min-height:42px}
 #proof{margin:16px 0;padding:12px 0;border-block:1px solid currentColor}
+#proof .tryRule{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#proof .tryRule label{display:grid;gap:3px}
+#proof .tryRule :is(input,select,button){min-height:42px;padding:5px 8px;color:inherit;background:transparent;border:1px solid;font:inherit;max-width:100%}
+#proof .tryRule input{width:7em}
+#proof .tryRule button{align-self:end;background:#78020c;color:#f3ecd9}
+#proof .tryRule :is(output,small){width:100%}
+#proof .tryRule output{font-weight:bold}
 #proof a{display:inline-block;margin:8px 12px 0 0;padding:5px 0}
 #kgIndex nav>div{display:flex;align-items:stretch}
 #kgIndex nav>div [data-notes]{display:block;width:auto;min-width:54px;font:13px/1.2 'Courier New',monospace;border-bottom:0}
@@ -5802,7 +5809,7 @@ window.addEventListener('popstate',()=>{
 });
 el('itJump').onclick=()=>enterStudy();
 function showFashion(i){
- if(i===1){cells[1].click();return}
+ if(i===1){finishJump();cells[1].click();return}
  if(i!==3)markCollection(i+8,()=>shelf.close());
  if(i===3){kgTwist.stop();enterStudy();return}
  if(i!==2)kgTwist.stop();
@@ -5831,7 +5838,7 @@ cells.forEach((a,i)=>{
  });
 });
 el('backRoll').onclick=()=>{if(shelf.classList.contains('inspecting'))enlarge(false);else shelf.close()};
-shelf.addEventListener('close',()=>{if(!shelf.open&&[8,10,12].includes(closingWork?.i))collectionClosed(closingWork.i);enlarge(false);focusFrame(collection,true);cells[collection].focus({preventScroll:true})});
+shelf.addEventListener('close',()=>{if(el('ii26')||el('ftFold26')||itFrame)return;if(!shelf.open&&[8,10,12].includes(closingWork?.i))collectionClosed(closingWork.i);enlarge(false);focusFrame(collection,true);cells[collection].focus({preventScroll:true})});
 shelf.addEventListener('cancel',e=>{if(shelf.classList.contains('inspecting')){e.preventDefault();enlarge(false)}});
 el('turnProject').onclick=()=>showFashion((collection+1)%cells.length);
 el('beforePlate').onclick=()=>pageOfBook(viewNo-1);
@@ -6372,9 +6379,11 @@ const rewind=[
 function result(files){
  const confirmed=category=>files.some(f=>f.kind===category&&f.confirmed&&f.available);
  if(files.some(f=>f.confirmed&&!f.available))return 'Import Error';
- if(files.some(f=>!f.confirmed))return 'Needs Match Review';
+ if(files.some(f=>!f.confirmed||!['PowerPoint','Transcript'].includes(f.kind))||
+    new Set(files.map(f=>f.kind)).size!==files.length)return 'Needs Match Review';
  return confirmed('PowerPoint')?(confirmed('Transcript')?'Ready for Note Generation':'Waiting for Transcript'):'Waiting for PowerPoint'
 }
+document.addEventListener('kg-source-check',e=>{e.detail.out=result(e.detail.files)});
 const lesson={hire:60,ticket:10,guest:4};
 function solve(state,{hire,ticket,guest}){
  if(state!=='Ready for Note Generation'||!Number.isFinite(guest)||guest>=ticket)return null;
@@ -7189,7 +7198,10 @@ const rewind=[
  ['Decide where to stop','The test stops if the size is unavailable or the shop demands an account. A guest total within budget ends the test before payment. This practice shop uses fixed examples. It never visits a store or places an order.']
 ];
 const sizes=[6,8,10,12,14],conditions=['Guest checkout','Size 8 sold out','Account required','£38 delivery'];
+document.addEventListener('kg-checkout-check',e=>{const d=e.detail;d.out=test(d.size,d.cap,d.rule).slice(0,2).join(' · ')});
 function test(size,cap,rule){
+ if(![6,8,10,12,14].includes(size)||!Number.isFinite(cap)||cap<0||![0,1,2,3].includes(rule))
+   return ['Check inputs','Check the requested size, budget and checkout condition.','Brief'];
  const total=34+(rule===3?38:4);
  if(rule===1&&size===8)return ['Sold out','UK 8 is unavailable. Keep the requested size.','Stock check'];
  if(rule===2)return ['Account required','Guest checkout is missing. Stop before registration.','Sign in'];
@@ -7763,6 +7775,28 @@ function proof(i){
  const [kind,text,links=[]]=evidence[i],area=idx('#proof');
  area.replaceChildren();
  const h=document.createElement('strong');h.textContent=kind;area.append(h,document.createElement('br'),text);
+ if(i===4||i===7){
+  const form=document.createElement('form');
+  form.className='tryRule';
+  const docs=i===4;
+  form.innerHTML=(docs?
+   '<label>Week 06 slides <select name="slides"><option>One</option><option>Missing</option><option>Duplicate</option><option>Unreadable</option></select></label><label>Transcript <select name="transcript"><option>Week 06</option><option>Week 07</option><option>Missing</option><option>Duplicate</option><option>Unreadable</option></select></label>':
+   '<label>UK size <select name="size"><option>8</option><option>6</option><option>10</option><option>12</option><option>14</option></select></label><label>Limit £ <input name="cap" type="number" min="0" step="0.01" value="50" required></label><label>Scenario <select name="scenario"><option>Guest · £4 delivery</option><option>UK 8 unavailable</option><option>Account required</option><option>£38 delivery</option></select></label>')+
+   '<button type="submit">Check sample</button><output aria-live="polite"></output><small>Local rules only. No AI model, uploads or orders.</small>';
+  form.onsubmit=e=>{
+   e.preventDefault();const detail={},f=new FormData(form);
+   if(docs){
+    detail.files=[];
+    for(const [key,kind] of [['slides','PowerPoint'],['transcript','Transcript']]){
+      const val=f.get(key);
+      if(val==='Missing')continue;
+      for(let n=0;n<(val==='Duplicate'?2:1);n++)detail.files.push({kind,confirmed:val!=='Week 07',available:val!=='Unreadable'})
+    }
+   }else Object.assign(detail,{size:+f.get('size'),cap:+f.get('cap'),rule:form.elements.scenario.selectedIndex});
+   document.dispatchEvent(new CustomEvent(docs?'kg-source-check':'kg-checkout-check',{detail}));
+   form.querySelector('output').textContent=detail.out
+  };area.append(form)
+ }
  for(const [title,url] of links){
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=title+' ↗';area.append(a)
  }
