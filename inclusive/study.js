@@ -145,6 +145,9 @@ function paint(){
  $('#plus').textContent=scale>1.15?'Fit':'Zoom'
 }
 try{model=makeStudy(c,p=>{pts=p})}catch(e){model=null;c.tabIndex=-1}
+const studyName=model?'3D study':'Photo study'
+$('[data-go="0"]').textContent=studyName
+$('#back').textContent=model?'Back to 3D ↗':'Back to photos ↗'
 function tween(next,d=820,done){
  cancelAnimationFrame(raf)
  const prev=state.slice(),at=performance.now()
@@ -198,7 +201,7 @@ function reset(){
 }
 function story(){
  stop();switchPage(0);reset();react(2);automatic=true
- $('#start').hidden=true;$('#play').textContent='Skip to 3D →'
+ $('#start').hidden=true;$('#play').textContent=model?'Skip to 3D →':'Skip to photos →'
  let phase=-1
  function frame(t){
   actStory(t)
@@ -488,11 +491,11 @@ function setStop(k){
  el('folioNote').textContent=note
  panel.setAttribute('aria-label',k?'Open original. '+note:'Continue to the drawing')
  scrub.setAttribute('aria-valuetext',note)
- $('#advance').textContent=['Find the design',trailPart===3?'Isolate look 02':'Trace the cut','See the line-up',saved?'Back to my garment':trailPart===3?'Compare all four':'Try it in 3D'][k]+' →'
+ $('#advance').textContent=['Find the design',trailPart===3?'Isolate look 02':'Trace the cut','See the line-up',saved?'Back to my garment':trailPart===3?'Compare all four':model?'Try it in 3D':'View photos'][k]+' →'
  $('#another').textContent=labels[(trailPart+1)%4]+' →'
- el('resume').textContent=saved?'← My garment':'← 3D study'
+ el('resume').textContent=saved?'← My garment':'← '+studyName
  all('#trail button').forEach((b,r)=>{b.setAttribute('aria-current',r===k);if(r===2)b.textContent=trailPart===3?'03 Look 02':'03 Cut'})
- el('credit').textContent=k?'Original collection · Kiera Gordon · 2023–24':'AI-assisted 3D · Estimated cut and drape'
+ el('credit').textContent=k?'Original collection · Kiera Gordon · 2023–24':model?'AI-assisted 3D · Estimated cut and drape':'Original drawing'
  stage.dataset.result=k===3;stage.style.setProperty('--caption',(el('proofText').offsetHeight+8)+'px')
 }
 let proofBase
