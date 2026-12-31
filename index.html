@@ -2079,7 +2079,7 @@ body[data-chapter=fashion] #set.landed #itJump{display:block;pointer-events:auto
 </section>
 
  <div class="caption" id="cap" aria-live="polite" aria-atomic="true">
-   <span id="index-num"></span><span id="read-title"></span><span id="preview-line"></span><button id="itJump" type="button" aria-haspopup="dialog">04 · Inclusive Threads ↗</button>
+   <span id="index-num"></span><span id="read-title"></span><span id="preview-line"></span><button id="itJump" type="button" aria-haspopup="dialog">Open collection</button>
  </div>
  <div class="filmStep" role="group" aria-label="Move the photo strip" id="stepper">
   <button type="button" aria-label="Previous photograph" id="prevPicture"><svg class="chevron" viewBox="0 0 42 43" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" ><path stroke-width="2" d="M10 29L21 17L32 29"/></svg></button>
@@ -3396,6 +3396,7 @@ function focusFrame(i,centre=false){
  el('index-num').textContent=num(selected)+' / 05';
  const names=["Indigo\nIndonesia", "Fungi\nTakeover", "Twisted\nMinds", "Inclusive\nThreads", "Urban\nYuppi"];
  el('read-title').textContent=names[selected];
+ el('itJump').textContent=num(selected)+' \u00b7 '+jobs[selected]+' \u2197';
  el('preview-line').textContent='';
  el('counter').textContent=num(Math.round(position))+'–'+num(Math.round(position)+rows()-1)+' / 05';
  el('prevPicture').disabled=selected===0;
@@ -3551,7 +3552,7 @@ function next(delta){
  focusFrame(selected)
 }
 cells.forEach((a,i)=>{
- a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&!turning)focusFrame(i)});
+ // Only actual pointer movement should change the selection when a dialog disappears.
  a.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&i!==selected&&!turning)focusFrame(i)});
  a.addEventListener('focus',()=>focusFrame(i));
  a.addEventListener('pointerdown',()=>focusFrame(i));
@@ -5807,7 +5808,7 @@ window.addEventListener('popstate',()=>{
  if(location.hash==='#inclusive-threads'){enterStudy(false);return}
  if(itFrame)exitStudy(true);
 });
-el('itJump').onclick=()=>enterStudy();
+el('itJump').onclick=()=>cells[selected].click();
 function showFashion(i){
  if(i===1){finishJump();cells[1].click();return}
  if(i!==3)markCollection(i+8,()=>shelf.close());
@@ -7820,6 +7821,15 @@ idx('#iPlay').onclick=()=>launchWork(caseId,true);
 window.addEventListener('popstate',()=>{
  const key=location.hash.slice(1),i=workKeys.indexOf(key);
  if(closingWork&&closingWork.i!==i)closingWork.close();
+ if(key==='fashion'&&returnIndex>=8){
+   const i=returnIndex-8;
+   // Apply the returning project after the browser restores the strip scroll offset.
+   requestAnimationFrame(()=>{
+     if(location.hash==='#fashion'&&chapter==='fashion'&&!shelf.open&&!itFrame&&!closingWork){
+       focusFrame(i,true);cells[i].focus({preventScroll:true})
+     }
+   })
+ }
  if(key==='index'){openIndex(returnIndex>=0?returnIndex:caseId,true);return}
  if(quick.open)quick.close();
  if(i>=8&&i!==11&&closingWork?.i!==i)launchWork(i);
