@@ -237,7 +237,7 @@
 </style><link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e1dcda">
+<meta name="theme-color" content="#9DB8D5">
 <meta name="description" content="Kiera Gordon, creative prompt engineer and fashion designer in Edinburgh. Explore her projects and fashion archive with Tilt.">
 <title>Kiera Gordon · Creative Prompt Engineer</title>
 <link rel="icon" type="image/webp" href="media/2f3144836c49ebeab150.webp">
@@ -2058,7 +2058,105 @@ body[data-chapter=fashion] #set.landed #itJump{display:block;pointer-events:auto
  #pairScene.press .flag,#pairScene.press header small,#pairScene.press footer small,#pairScene.press .fields small,#pairScene.press .studioCopy>small{font-size:2.25cqw}
  #pairScene.press .bagged{font-size:2.6cqw}
 }
-</style></head>
+</style><style id="portfolio-type">
+/* Portfolio surfaces. Keep the illustrations, film frames and tape labels independent. */
+body[data-palette=blue]{--stock:var(--blue)}
+body[data-palette=blue] #folio{background:none}
+body[data-palette=wine]{--ui:var(--blue);--ink:var(--blue)}
+body[data-palette=moss]{--stock:var(--green);--ui:var(--chocolate)}
+body[data-palette=cocoa]{--stock:var(--chocolate);--ink:var(--butter);--ui:var(--butter)}
+body ::selection{background:var(--ui);color:var(--stock)}
+#folio .navlink,#takeMeHome,#sound,#kgShelf{font-weight:700;letter-spacing:-.035em}
+#destinations .navlink[aria-current=page]::after{height:3px;transform:scaleX(1)}
+#role{font-family:var(--mono);font-weight:700}
+#folio :is(button,a,input,[tabindex]):focus-visible,#book :focus-visible,#kgIndex :focus-visible{
+ outline:2px solid #f3ecd9;outline-offset:2px;box-shadow:0 0 0 6px #321912
+}
+#folio [data-colour][aria-pressed=true]{outline:2px solid currentColor;outline-offset:3px}
+#cap{container-type:inline-size}
+#cap #read-title,#tapeLabel #programme,#kgIndex #iName{
+ font-family:AntonRM,Impact,sans-serif;font-weight:400;font-style:normal;
+ letter-spacing:-.012em;line-height:1.06;text-transform:uppercase
+}
+#cap #read-title{font-size:min(15.3cqw,7.3vh);transform-origin:100% 100%;transform:rotate(-1.8deg)}
+body[data-chapter=fashion] #cap #read-title{font-size:min(19.5cqw,8.8vh)}
+#cap #preview-line{font-family:DM,Arial,sans-serif;line-height:1.3;letter-spacing:0;margin-top:.8em}
+#index-num,#projectNumber,#contactSheet .cardWords>span{
+ display:inline-block;width:fit-content;background:var(--ui);color:var(--stock);
+ padding:.28em .56em;font:700 clamp(11px,1vw,15px)/1.16 var(--mono);letter-spacing:.025em
+}
+#contactSheet .cardWords>span{font-size:.96em;transform:rotate(-1.8deg);margin-left:-.45em}
+#contactSheet .cardWords a{font:400 1.7em/1.1 AntonRM,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;text-underline-offset:3px}
+#contactSheet .cardWords [data-copy]{font-weight:700}
+#tapeLabel #programme{font-size:min(4.35vw,6.8vh)}
+#kgShelf{border-block:1px solid currentColor;color:var(--ui)}
+#tapes .cassette.hot::after{content:"";position:absolute;left:-18px;top:calc(50% - 7px);border:7px solid transparent;border-left:10px solid var(--ui);pointer-events:none}
+body[data-chapter=fashion] #set.landed #itJump{font-weight:700;line-height:1.3;text-underline-offset:.25em}
+#book #bookName{font-family:AntonRM,Impact,sans-serif;font-style:normal;font-weight:400;letter-spacing:0}
+#book #backRoll,#book #turnProject,#folio [data-do=return],#folio [data-op=exit],#kgTwist .tm-bar button{font-weight:700;text-underline-offset:4px}
+@media(max-aspect-ratio:11/10){
+ #cap #read-title{font-size:min(13.4cqw,5.8vh)}
+ body[data-chapter=fashion] #cap #read-title{font-size:min(19cqw,4.8vh)}
+ #tapeLabel #programme{font-size:min(7vw,4.25vh)}
+ #cap #preview-line{font-size:clamp(13px,3.55vw,17px)}
+ #contactSheet .cardWords a{font-size:1.5em}
+}
+@media(max-height:500px){#cap #read-title,#tapeLabel #programme{font-size:min(13cqw,6vh)}#cap #preview-line{font-size:12px}}
+
+/* Reverse the cover colours on the Index. */
+#kgIndex,#kgIndex::backdrop{background:var(--burgundy);color:var(--butter)}
+#kgIndex{font-family:DM,Arial,sans-serif}
+#kgIndex header,#kgIndex address,#kgIndex nav,#kgIndex .iKicker,#kgIndex #iBy,#kgIndex footer,#kgIndex #iName{color:var(--blue)}
+#kgIndex #iName{font-size:clamp(44px,5vw,82px);transform:rotate(-1.6deg);transform-origin:left bottom;margin:.18em 0 .23em}
+#kgIndex h3{color:var(--butter);font-weight:700;letter-spacing:-.03em;margin-top:.8em}
+#kgIndex #proof{font:16px/1.48 DM,Arial,sans-serif;border-color:var(--blue);border-style:dashed none}
+#kgIndex #proof strong{font:700 14px/1.6 var(--mono);color:var(--blue);text-transform:uppercase}
+#kgIndex nav>div{border-top:1px solid var(--blue)}
+#kgIndex nav>div:last-child{border-bottom:1px solid var(--blue)}
+#kgIndex nav>div button{border:0;min-height:clamp(48px,6.9vh,68px)}
+#kgIndex nav>div [data-notes]{text-decoration:underline;text-underline-offset:4px}
+#kgIndex nav>div span{font:700 clamp(17px,1.55vw,28px)/1.08 DM,Arial,sans-serif;letter-spacing:-.035em}
+#kgIndex nav button[aria-pressed=true],#kgIndex #iPlay,#kgIndex nav button:hover,#kgIndex #proof .tryRule button{color:var(--burgundy);background:var(--blue)}
+#kgIndex nav [aria-pressed=true] span{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
+#kgIndex nav [aria-pressed=true] small{background:var(--green);color:var(--chocolate);padding:4px;justify-self:center;font-weight:700}
+#kgIndex nav button[data-study]{grid-template-columns:4ch 1fr auto}
+#kgIndex #iPlay:hover{background:var(--butter);color:var(--chocolate)}
+#kgIndex #proof option{color:var(--chocolate);background:var(--butter)}
+#kgIndex :is(button,a,input,select,article):focus-visible{outline:2px dashed var(--butter);outline-offset:2px;box-shadow:none;position:relative;z-index:1}
+#kgIndex .kgPref input{accent-color:var(--blue)}
+#kgIndex ::selection{background:var(--blue);color:var(--burgundy)}
+@media(max-width:759px){
+ #kgIndex header{position:sticky;top:0;background:var(--burgundy);z-index:4;padding:5px 0}
+ #kgIndex .idxSheet{padding-top:10px}
+ #kgIndex main article,#kgIndex nav button{scroll-margin-top:64px}
+ #kgIndex main{padding-top:16px}
+ #kgIndex nav button[data-study]{padding-inline:4px;gap:5px}
+ #kgIndex nav>div span{font-size:clamp(15px,4.4vw,20px)}
+ #kgIndex footer{gap:16px}
+}
+#folio #ii26 .ii-kicker,#folio #ftFold26 .ft-kicker{
+ display:inline-block;color:var(--stock);background:var(--ui);
+ padding:.25em .5em;font:700 clamp(11px,1vw,15px)/1.25 var(--mono);letter-spacing:.025em
+}
+#folio #ii26 .ii-copy h2,#folio #ftFold26 .ft-copy h2{
+ font-family:AntonRM,Impact,sans-serif;text-transform:uppercase;
+ font-style:normal;letter-spacing:-.01em;line-height:1.05;text-shadow:none
+}
+#folio #ii26 .ii-copy h2{font-size:min(5.45vw,8.6dvh)}
+#folio #ftFold26 .ft-copy h2{font-size:min(4.25vw,7.6dvh)}
+#folio #ftFold26 .ft-copy p,#folio #ii26 .ii-copy p{font-family:DM,Arial,sans-serif;letter-spacing:0}
+@media(max-aspect-ratio:11/10){
+ #folio #ii26 .ii-copy h2{font-size:min(9.2vw,5.25dvh)}
+ #folio #ftFold26 .ft-copy h2{font-size:min(8vw,4.8dvh)}
+}
+#kgIndex #iLive[hidden]{display:none}
+#kgIndex #proof .tryRule :is(input,select){color:var(--chocolate);background:var(--butter)}
+#kgIndex #proof .tryRule button:focus-visible,#kgIndex nav button:focus-visible{outline:3px solid var(--butter);outline-offset:1px}
+#folio #kgShelf:focus-visible{outline-offset:1px}
+@media(max-width:360px){#role{letter-spacing:.01em;font-size:11px}}
+
+</style>
+</head>
 <body data-palette="blue">
 <div id="folio">
 <canvas id="ground" width="600" height="300" aria-hidden="true"></canvas>
@@ -2140,11 +2238,11 @@ body[data-chapter=fashion] #set.landed #itJump{display:block;pointer-events:auto
    <div id="viewPane" hidden>
     
     <div class="palettes" role="group" aria-label="Page colours">
-   <button type="button" style="--swatch:#78020c" data-colour="wine" aria-pressed="false" aria-label="Burgundy with a cream signature" title="Burgundy"></button>
-   <button type="button" style="--swatch:#9db8d5" data-colour="blue" aria-pressed="true" aria-label="Burgundy lettering and powder blue shadows" title="Blue shadows"></button>
+   <button type="button" style="--swatch:#78020c" data-colour="wine" aria-pressed="false" aria-label="Burgundy with a powder blue signature" title="Burgundy"></button>
+   <button type="button" style="--swatch:#9db8d5" data-colour="blue" aria-pressed="true" aria-label="Burgundy lettering on powder blue" title="Powder blue"></button>
    <button type="button" style="--swatch:#f3ecd9" data-colour="paper" aria-pressed="false" aria-label="Cream and burgundy" title="Cream"></button>
    <button type="button" style="--swatch:#929345" data-colour="moss" aria-pressed="false" aria-label="Olive and chocolate" title="Olive"></button>
-   <button type="button" style="--swatch:#321912" data-colour="cocoa" aria-pressed="false" aria-label="Chocolate shadows and burgundy signature" title="Chocolate"></button>
+   <button type="button" style="--swatch:#321912" data-colour="cocoa" aria-pressed="false" aria-label="Chocolate with a buttercream signature" title="Chocolate"></button>
   </div>
   
   </div>
@@ -7542,6 +7640,20 @@ const PLAYER_MARKUP="<style>\n:host{color-scheme:light}*{box-sizing:border-box} 
 function buildTheatre(createTilt,sprites,titles,playlist,onExit){
  const container=document.createElement('div');document.body.append(container);
  const shadow=container.attachShadow({mode:'open'});shadow.innerHTML=PLAYER_MARKUP;
+ const frameStyle=document.createElement('style');
+ frameStyle.textContent=`#room,#room::backdrop,#notes{background:#9db8d5;color:#321912}
+#strip{border-bottom:1px solid #78020c}
+#strip strong,#notes h2{font:400 clamp(19px,2.4vw,38px)/1.14 AntonRM,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase}
+#strip #number{padding:.28em .52em;background:#78020c;color:#9db8d5}
+#console{border-top-color:#78020c}
+#notes h2{font-size:clamp(38px,5vw,74px);transform:rotate(-1.6deg)}
+#notes section{border-color:#78020c;border-top-style:dashed}
+#notes p{font:clamp(16px,1.35vw,20px)/1.5 DM,Arial,sans-serif}
+#start,#resume{color:#9db8d5;box-shadow:3px 3px #321912}
+#room :is(button,input,a):focus-visible{outline:2px solid #f3ecd9;outline-offset:2px;box-shadow:0 0 0 6px #321912}
+#strip button:hover,#console button:hover{text-underline-offset:4px}
+@media(max-width:420px){#strip strong{font-size:17px}}`;
+ shadow.append(frameStyle);
  const $=id=>shadow.getElementById(id), dialog=$('room'), stage=$('stage'),wrap=$('wrap'),root=$('scene'),audio=$('soundtrack'),motion=portfolioMotion;
  const el=id=>['folio','directions','tiltWords','glass'].includes(id)?{getBoundingClientRect:()=>new DOMRect(0,0,id==='folio'?1000:0,id==='folio'?625:0)}:$(id);
  let active='',scene,s,ctx,frameId,pausedForNotes,box,poseOld='',stamp=0,clock=0,override='',until=0,prev='',gameClock=0,voice='',lastTick=0,voiceID=0;
