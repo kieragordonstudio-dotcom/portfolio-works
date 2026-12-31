@@ -239,7 +239,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e1dcda">
 <meta name="description" content="Kiera Gordon, creative prompt engineer and fashion designer in Edinburgh. Explore her projects and fashion archive with Tilt.">
-<title>Kiera Gordon · Creative Prompt Engineer</title>
+<title>Kiera Gordon · Fashion Designer &amp; AI Creative</title>
 <link rel="icon" type="image/webp" href="media/2f3144836c49ebeab150.webp">
 <link rel="preload" href="media/2f3144836c49ebeab150.webp" as="image" fetchpriority="high">
 <style>
@@ -2079,7 +2079,7 @@ body[data-palette=blue]:not([data-chosen]):is([data-chapter=projects],[data-chap
 #tapes .cassette.hot::after{content:"";position:absolute;left:-18px;top:calc(50% - 7px);border:7px solid transparent;border-left:10px solid var(--ui);pointer-events:none}
 #strip .cell.hot .shot{outline:3px solid var(--burgundy);outline-offset:1px}
 #strip .cell.hot .labno{background:var(--burgundy);color:var(--blue);padding:3px 0}
-body[data-chapter=fashion] #set.landed #itJump{font-size:clamp(13px,1.05vw,17px);font-weight:700;line-height:1.35}
+body[data-chapter=fashion] #set.landed #itJump{font-size:clamp(14px,1.1vw,17px);font-weight:700;line-height:1.35}
 #tapes .cassette.hot:focus-visible{outline:3px dashed var(--ui);outline-offset:3px}
 #strip .cell:focus-visible .shot{outline:3px dashed var(--burgundy)}
 #contactSheet .cardWords [data-copy]{text-underline-offset:.25em;font-weight:700}
@@ -2087,7 +2087,14 @@ body[data-chapter=fashion] #set.landed #itJump{font-size:clamp(13px,1.05vw,17px)
 #folio :is(.cell,.cassette,#kgShelf,[data-copy]):active{filter:brightness(.86)}
 @media(max-aspect-ratio:11/10){
  #cap #preview-line{font-size:clamp(14px,3.6vw,17px)}
- #contactSheet .cardWords :is(a,[data-copy]){min-height:36px}
+ #contactSheet .cardWords :is(a,[data-copy]){font-size:max(13px,1em);min-height:38px;margin-block:0}
+ #pairScene.notes .kg-notesNav button{font-size:max(13px,2.98cqw);padding:0 1.5cqw;min-height:38px}
+ #pairScene.notes .kg-quote div{font-size:max(10px,2.35cqw);letter-spacing:0}
+ #pairScene.notes .kg-slip span{font-size:max(10px,2cqw)}
+ #pairScene.bench.notes{padding-block:3.5cqw;justify-content:space-between}
+ #pairScene.notes .kg-proofing{height:calc(100% - 40px)}
+ #kgShelf{font-size:14px;min-height:44px}
+ #folio #ii26 .ii-copy p,#folio #ii26 .ii-copy .ii-link{font-size:max(13px,1em)}
 }
 @media(max-height:510px){#kgShelf{min-height:30px}}
 #kgIndex #iName{font:400 44px/1.06 AntonRM,Impact,sans-serif;letter-spacing:-.012em;text-transform:uppercase}
@@ -3580,7 +3587,7 @@ function focusFrame(i,centre=false){
  el('index-num').textContent=num(selected)+' / 05';
  const names=["Indigo\nIndonesia", "Fungi\nTakeover", "Twisted\nMinds", "Inclusive\nThreads", "Urban\nYuppi"];
  el('read-title').textContent=names[selected];
- el('itJump').textContent=num(selected)+' \u00b7 '+jobs[selected]+' \u2197';
+ el('itJump').setAttribute('aria-label','Open collection: '+jobs[selected]);
  el('preview-line').textContent='';
  el('counter').textContent=num(Math.round(position))+'–'+num(Math.round(position)+rows()-1)+' / 05';
  el('prevPicture').disabled=selected===0;
@@ -7741,7 +7748,7 @@ window.addEventListener('popstate',e=>{
 });
 kgFlip(0);
 const cutNotes=[
- ['Dress Rehearsal','Creative direction & interaction design','Four swipes. A Friday outfit. Nothing bought.','I wanted the quick decisions of a swipe game to help people wear clothes they already own. I asked for both original photos to stay visible so you can trace the jumper and trousers back to your wardrobe.','Pass on a look, save another, then put one on Friday’s calendar. The four-look demo shows the interaction. It doesn’t measure whether someone changes their shopping habits.','Interactive wardrobe','https://dress-rehearsal-kiera.kieragordon.chatgpt.site/'],
+ ['Dress Rehearsal','Creative direction & interaction design','Can you plan Friday’s outfit from clothes you already own?','I wanted the quick decisions of a swipe game to help people wear clothes they already own. I asked for both original photos to stay visible so you can trace the jumper and trousers back to your wardrobe.','Pass on a look, save another, then put one on Friday’s calendar. The four-look demo shows the interaction. It doesn’t measure whether someone changes their shopping habits.','Interactive wardrobe','https://dress-rehearsal-kiera.kieragordon.chatgpt.site/'],
  ['Royal Mile Shadows','Story direction & location testing','Two stops, 28 metres apart. One wrong turn ruins the story.','My first opening asked you to look for a landmark. I replaced it with a missing sister and cut the opening from 76 to 31 seconds. I wanted someone on the sofa to be as hooked as someone walking the Mile.','Compare the two openings in Rewind. Try the seven-stop GPS simulation to see when a scene waits for a second reading. The outdoor result is still unverified.','Reels & audio walk','https://edinburgh-out-loud.kieragordon.chatgpt.site/'],
  ['Claes','Group prototype · my discovery brief','What if you know the city but can’t name a designer?','I asked the team to put independent Scottish designers first. A shopper can start with a place, visit a studio and then see the clothes. I also asked for a live preview of the shopper’s price.','Switch to the designer’s side. Set £100 and check the shopper sees £125. That is the prototype’s 25% markup. Rewind pairs my brief with the screen it changed.','Group prototype','https://claes-scottish-design.kieragordon.chatgpt.site/'],
  ['Tilt','Character direction & motion tests','How do you make one spring look excited?','My early robot moved too smoothly. I asked for stiff joints, a fixed shoulder and a single leg. Comparing the two tests made it easier to direct one change at a time.','Scrub both jumps to the same frame. Check the shoulder, the elbow and the shadow. Then sequence three moves with the same actor that runs this portfolio.','Animation lab'],
