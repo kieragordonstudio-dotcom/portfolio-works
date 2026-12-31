@@ -1878,6 +1878,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #kgIndex h2{font:italic clamp(46px,5.35vw,92px)/.99 ClaesSerif,Georgia,serif;letter-spacing:-.06em;color:#78020c;margin:.16em 0 .18em;text-wrap:balance}
 #kgIndex h3{font:500 clamp(23px,2.12vw,34px)/1.1 DM,Arial,sans-serif;letter-spacing:-.045em;color:#321912;margin:1.15em 0 .5em;max-width:29ch;text-wrap:balance}
 #kgIndex p{max-width:57ch;margin:0 0 .8em;font-size:clamp(16px,1.24vw,21px);line-height:1.42;letter-spacing:-.012em}
+html.kgQuiet *{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
+#kgIndex .kgPref,#proof{font:15px/1.45 Manrope,Arial,sans-serif}
+#kgIndex .kgPref{display:inline-flex;align-items:center;gap:6px;min-height:42px}
+#proof{margin:16px 0;padding:12px 0;border-block:1px solid currentColor}
+#proof .tryRule{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#proof .tryRule label{display:grid;gap:3px}
+#proof .tryRule :is(input,select,button){min-height:42px;padding:5px 8px;color:inherit;background:transparent;border:1px solid;font:inherit;max-width:100%}
+#proof .tryRule input{width:7em}
+#proof .tryRule button{align-self:end;background:#78020c;color:#f3ecd9}
+#proof .tryRule :is(output,small){width:100%}
+#proof .tryRule output{font-weight:bold}
+#proof a{display:inline-block;margin:8px 12px 0 0;padding:5px 0}
+#kgIndex nav>div{display:flex;align-items:stretch}
+#kgIndex nav>div [data-notes]{display:block;width:auto;min-width:54px;font:13px/1.2 'Courier New',monospace;border-bottom:0}
+#kgIndex nav>div button{min-height:48px;gap:8px}
+#kgIndex nav>div span{font-size:clamp(19px,1.6vw,28px)}
+#kgIndex footer{flex-wrap:wrap}
+@media(max-width:1100px){#kgIndex nav>div em{display:none}}
+@media(max-width:759px){#kgIndex main nav{order:-1}#kgIndex main article{scroll-margin:16px}}
 #kgIndex nav{display:grid;position:static;width:100%;gap:0;color:#78020c}
 #kgIndex nav button{width:100%;display:grid;grid-template-columns:2.3ch 1fr auto;gap:12px;align-items:center;border-top:1px solid #78020c59;padding:0 9px;min-height:clamp(52px,8vh,84px)}
 #kgIndex nav button:last-child{border-bottom:1px solid #78020c59}
@@ -1980,7 +1999,7 @@ body[data-chapter=fashion] #set.landed #itJump{display:block;pointer-events:auto
 </g>
 </svg></span>
    </h1>
-   <p id="role">Creative Prompt Engineer</p>
+   <p id="role">Fashion designer &amp; AI creative</p>
   </div>
   <div id="performer">
    <button type="button" id="tilt" aria-label="Tilt, write Kiera Gordon" aria-pressed="false">
@@ -2022,7 +2041,7 @@ body[data-chapter=fashion] #set.landed #itJump{display:block;pointer-events:auto
 </footer>
 <div id="set" hidden>
  <section id="expedition" aria-label="Fashion" class="pulling-item" hidden>
-  <div class="strip" id="strip" tabindex="-1"><a href="https://readymag.website/u26719988/Kierajane/indigoindonisia/" class="cell dress" target="_blank" rel="noopener noreferrer" aria-label="Open Indigo Indonesia in a new tab" data-pic="0"><span class="shot"><img decoding="async" alt="Indigo dress with pleated sculptural shoulders on a mannequin." src="media/c4e6f5cdad69bb7a693f.webp" draggable="false"></span><span class="labno" aria-hidden="true">01</span></a><a href="https://readymag.website/u26719988/Kierajane/fungitakeover/" class="cell fungi" target="_blank" rel="noopener noreferrer" aria-label="Open Fungi Takeover in a new tab" data-pic="1"><span class="shot"><img decoding="async" alt="The hand-drawn line-up of sculptural coats and skirts." src="media/bd7393e525aed472b569.webp" draggable="false"></span><span class="labno" aria-hidden="true">02</span></a><a href="https://readymag.website/u26719988/Kierajane/twistedminds/" class="cell minds" target="_blank" rel="noopener noreferrer" aria-label="Open Twisted Minds in a new tab" data-pic="2"><span class="shot"><img decoding="async" alt="Six illustrated looks from Twisted Minds" src="media/f62edb6e140faed9ec4e.webp" draggable="false"></span><span class="labno" aria-hidden="true">03</span></a><a href="#inclusive-threads" class="cell lineup" target="_blank" rel="noopener noreferrer" aria-label="Open Inclusive Threads in a new tab" data-pic="3"><span class="shot"><img decoding="async" alt="Colour-blocked front and back illustrations." src="media/c9cd93262d98dddca80e.webp" draggable="false"></span><span class="labno" aria-hidden="true">04</span></a><a href="https://readymag.website/u26719988/Kierajane/urbanyuppi/" class="cell prints" target="_blank" rel="noopener noreferrer" aria-label="Open Urban Yuppi in a new tab" data-pic="4"><span class="shot"><img decoding="async" alt="A repeating flower print designed during my internship." src="media/80d54bcf79843f19fcae.webp" draggable="false"></span><span class="labno" aria-hidden="true">05</span></a></div>
+  <div class="strip" id="strip" tabindex="-1"><a href="https://readymag.website/u26719988/Kierajane/indigoindonisia/" class="cell dress" target="_blank" rel="noopener noreferrer" aria-label="Open Indigo Indonesia in a new tab" data-pic="0"><span class="shot"><img decoding="async" alt="Indigo dress with pleated sculptural shoulders on a mannequin." data-file="media/c4e6f5cdad69bb7a693f.webp" draggable="false"></span><span class="labno" aria-hidden="true">01</span></a><a href="https://readymag.website/u26719988/Kierajane/fungitakeover/" class="cell fungi" target="_blank" rel="noopener noreferrer" aria-label="Open Fungi Takeover in a new tab" data-pic="1"><span class="shot"><img decoding="async" alt="The hand-drawn line-up of sculptural coats and skirts." data-file="media/bd7393e525aed472b569.webp" draggable="false"></span><span class="labno" aria-hidden="true">02</span></a><a href="https://readymag.website/u26719988/Kierajane/twistedminds/" class="cell minds" target="_blank" rel="noopener noreferrer" aria-label="Open Twisted Minds in a new tab" data-pic="2"><span class="shot"><img decoding="async" alt="Six illustrated looks from Twisted Minds" data-file="media/f62edb6e140faed9ec4e.webp" draggable="false"></span><span class="labno" aria-hidden="true">03</span></a><a href="#inclusive-threads" class="cell lineup" target="_blank" rel="noopener noreferrer" aria-label="Open Inclusive Threads in a new tab" data-pic="3"><span class="shot"><img decoding="async" alt="Colour-blocked front and back illustrations." data-file="media/c9cd93262d98dddca80e.webp" draggable="false"></span><span class="labno" aria-hidden="true">04</span></a><a href="https://readymag.website/u26719988/Kierajane/urbanyuppi/" class="cell prints" target="_blank" rel="noopener noreferrer" aria-label="Open Urban Yuppi in a new tab" data-pic="4"><span class="shot"><img decoding="async" alt="A repeating flower print designed during my internship." data-file="media/80d54bcf79843f19fcae.webp" draggable="false"></span><span class="labno" aria-hidden="true">05</span></a></div>
   <i class="stripmark" aria-hidden="true"></i><span class="bottom-rail" aria-hidden="true"></span>
  </section>
  <section id="libraryRack" class="pulling-item" aria-label="Projects" hidden>
@@ -2308,7 +2327,7 @@ function createTilt(host, sprites) {
        gc=ground.getContext('2d'),footprint=el('sole'),tap=el('greet');
  const figure=el('performer'),ctx=el('motion')?.getContext('2d'),still=host.still,
        skin=el('tilt')?.querySelector('.robot'),arm=el('metalArm'),pen=arm.getContext('2d'),touch=el('fingerTap');
- const image=url=>{const i=new Image();i.src=url;return i};
+ const image=url=>{const i=new Image();i.dataset.file=url;return i};
  const frames=sprites.actingSheets.map(image),atlas=sprites.fetchPictures.map(image),
        launchFrames=sprites.spring.map(image),rollers=(sprites.loadReels||[]).map(image),
        bodies=image(sprites.drHost),joints=image(sprites.drJoints);
@@ -2317,7 +2336,13 @@ const px=n=>n+'px',mixVal=(a,b,k)=>a+(b-a)*k, stepAt=(a,b,t)=>clip((t-a)/(b-a)),
 const setBox=(n,x,y,w,h)=>{n.style.left=px(x);n.style.top=px(y);n.style.width=px(w);n.style.height=px(h)};
  const invalidate=()=>host.invalidate?.();
  const note=text=>host.announce?.(text);
- const ready=Promise.all([...frames,...atlas,...launchFrames,...rollers,bodies,joints].map(im=>im.decode().catch(()=>false)));
+ let primed;
+ function warm(){
+   if(!primed)primed=Promise.all([...frames,...atlas,...launchFrames,...rollers,bodies,joints].map(im=>{
+     im.src=im.dataset.file;return im.decode().catch(()=>false)
+   }));
+   return primed
+ }
  const tones={blue:'#9db8d5',wine:'#321912',paper:'#321912',cocoa:'#321912',moss:'#929345'};
  function shadowPose(src,part,x,y,sx,sy,flight,dx,dy,w,h){
    const u=102, theme=document.body.dataset.palette;
@@ -2928,7 +2953,7 @@ function leapAtHome(elapsed){
    mode='home';base=performance.now()
  }
  function mount(view=null,where=view?'film':'rack'){
-   stop();live=true;mode=where;filmBox=view;
+   warm();stop();live=true;mode=where;filmBox=view;
    base=performance.now();tap.hidden=false;tick(base)
  }
  function notify(c,quiet){
@@ -3005,7 +3030,7 @@ function leapAtHome(elapsed){
     else if(live)drawPose(motion.matches?0:idleFrame((now-base)%9120),0,currentBox());
     if(running||live&&(!motion.matches||isFilm()))run=requestAnimationFrame(tick)
  }
- function sequence(...list){
+ function sequence(...list){warm();
     let clips=list.flat();
     if(clips.some(c=>!c||!Object.hasOwn(actions,c.name)||!Number.isFinite(c.ms)))throw new TypeError('Use Tilt.actions to build clips');
     if(!clips.length)return Promise.resolve(true);
@@ -3034,7 +3059,7 @@ function leapAtHome(elapsed){
  }
  tap.addEventListener('click',hello);
  for(const item of frames)item.addEventListener('load',()=>{if(live&&motion.matches&&!running)drawPose(0,0,currentBox())});
- const api={actions,sequence,cancel,ready,voice,lines,shadowPose,constructWriter,play:mount,stop,
+ const api={actions,sequence,cancel,get ready(){return warm()},warm,voice,lines,shadowPose,constructWriter,play:mount,stop,
   cue,present,uncache,tapePose,hello,greet,gesture,part:tiltPart,atlas,rollers,pullSound,resound,
   get live(){return live},get busy(){return !!running},get presenting(){return mode==='film'},
   get box(){return currentBox()},get current(){return running?.name||'idle'}};
@@ -3060,7 +3085,12 @@ return {gripFrames,loadHands,fetchPictures,loadReels,actingSheets,drHost,drJoint
  const stage=el("stage"), tilt=el("tilt"), signature=el("script"), scrawl=el("marker");
  const ctx=el("motion").getContext("2d"), film=el("film");
  const still=tilt.querySelector(".rest"), sheet=new Image();
- const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const systemMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const motion=new EventTarget();
+ function readMotion(){try{return localStorage.getItem('kg-quiet')==='1'}catch{return false}}
+ Object.defineProperty(motion,'matches',{get:()=>systemMotion.matches||readMotion()});
+ function adapt(){document.documentElement.classList.toggle('kgQuiet',motion.matches);motion.dispatchEvent(new Event('change'))}
+ systemMotion.addEventListener('change',adapt);adapt();const portfolioMotion=motion;
  const format=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hourCycle:"h23",hour:"2-digit",minute:"2-digit",second:"2-digit"});
  const now=()=>{const t=format.format(new Date());el("edinburgh").dateTime=t;el("edinburgh").textContent=t};
  now();setInterval(now,1000);
@@ -3079,6 +3109,7 @@ return {gripFrames,loadHands,fetchPictures,loadReels,actingSheets,drHost,drJoint
  };
  function clack(t){noise(t,.065,2900,1000,.23);noise(t+.016,.095,440,195,.41)}
  if(!window.AudioContext&&!window.webkitAudioContext)sound.hidden=true;
+ try{if(localStorage.getItem('kg-silent')==='1'){sound.setAttribute('aria-pressed','false');el('soundText').textContent='Sound off'}}catch{}
  sound.addEventListener("click",()=>{
    const on=sound.getAttribute("aria-pressed")!=="true";
    if(on){
@@ -3086,6 +3117,7 @@ return {gripFrames,loadHands,fetchPictures,loadReels,actingSheets,drHost,drJoint
     audio.resume().catch(()=>{});
    }
    sound.setAttribute("aria-pressed",String(on));
+   try{localStorage.setItem('kg-silent',on?'0':'1')}catch{}
    el("soundText").textContent=on?"Sound on":"Sound off";
    if(on)clack(0);
    else if(audio)audio.suspend().catch(()=>{});
@@ -3209,7 +3241,7 @@ return {gripFrames,loadHands,fetchPictures,loadReels,actingSheets,drHost,drJoint
   });
   for(const src of frames)pens.push(preload(src,()=>{ready++}));
  }
- if(!motion.matches)requestPen();
+ tilt.addEventListener('pointerdown',()=>{if(!motion.matches)requestPen()},{passive:true});
  function bounds(){
   const port=cover.getBoundingClientRect(),body=performer.getBoundingClientRect(),type=identity.getBoundingClientRect();
   const w=port.width,h=port.height,ratio=Math.min(2,window.devicePixelRatio||1,Math.sqrt(4700000/(w*h)));
@@ -3454,7 +3486,8 @@ function finishJump(){
  if(!chapter)return;
  jumpFrame=42;setSlide(42);actor.play();
 }
-function begin(key,keyboard=false){
+function begin(key,keyboard=false){if(key)actor.warm();
+ if(key==='fashion')for(const cell of cells){const im=cell.querySelector('img');if(!im.src)im.src=im.dataset.file}
  if(screening.active){
    if(key==='projects'){screening.eject();return}
    screening.cancel();
@@ -3469,7 +3502,7 @@ function begin(key,keyboard=false){
    const b=el('folio').getBoundingClientRect(),now=rig.getBoundingClientRect();
    origin={bx:now.left-b.left,by:now.top-b.top,bw:now.width,bh:now.height};
  }
- chapter=key;command++;
+ chapter=key;command++;if(!launching)history.replaceState(null,'','#'+(key||'home'));
  cancelAnimationFrame(jumpJob);jumpJob=0;
  cancelAnimationFrame(blinkHandle);clearTimeout(blinkTimer);cancelAnimationFrame(wristTick);wristTick=0;
  wrist=wristTarget=0;eyeOn=false;jumpFrame=0;
@@ -5304,6 +5337,15 @@ const stories=[
 'My print studies for Urban Yuppi. A single hand-drawn mark changes completely when it repeats.'
 ];
 let collection=0,viewNo=0,startTouch=null,skipTouch=0;
+const reservePrint=['media/0140b39483c9034bc9c1.webp','media/fungi-flats.webp','media/17974a42424305501302.webp','inclusive/flats.png','media/c06dc19316f50b58b8eb.webp'];
+cells.forEach((a,i)=>{
+ const photo=a.querySelector('img');
+ const backup=()=>{
+ if(photo.dataset.alternate)return;
+ photo.dataset.alternate='true';photo.alt=jobs[i]+' · '+plates[i][i===2?2:1][1];photo.src=reservePrint[i]
+ };
+ photo.addEventListener('error',backup);if(photo.src&&photo.complete&&!photo.naturalWidth)backup()
+});
 const getPrint=source=>typeof source==='number'?cells[source].querySelector('img').src:source;
 function enlarge(on){
  shelf.classList.toggle('inspecting',on);
@@ -5327,7 +5369,7 @@ const kgTwist=(()=>{
  const stage=q('.tm-stage'),gallery=q('.tm-gallery'),grid=q('.tm-six'),detail=q('.tm-detail'),canvas=q('canvas'),c=canvas.getContext('2d'),stamp=i=>String(i+1).padStart(2,'0');
  const imgs=[],looks=[],prints=["media/reference-870x842.svg", "media/93e9ce383497b1bba768.webp", "media/6d4560d798c8e2bd4d0a.webp", "media/4f58f144744794689066.webp", "media/reference-1188x842.svg"];
  let live=false,seen=false,slot=0,prior,drag,scrollAnim,token=0;
- const metal=new Image(),grips=[[1.69, 2.0], [1.69, 2.0], [1.69, 2.0], [1.88, 1.26], [1.75, 1.45], [1.68, 1.67], [1.76, 1.92], [1.9, 2.1], [1.92, 2.3], [1.9, 2.48], [1.84, 2.64], [1.68, 1.75], [1.86, 1.75], [1.9, 1.75], [1.94, 1.75], [1.82, 1.75], [1.76152768246796, 1.66139647195677], [1.9422922389298198, 1.68894784900498], [2.10548015117857, 1.71827547169733], [2.24862262605992, 1.74929008691818], [2.36960079730096, 1.78184980045132], [2.46668314405273, 1.81576629387342], [2.5385561016756197, 1.85081219428108], [2.58434732068905, 1.88672939657371], [1.24, 0.78], [1.27, 0.82], [1.31, 0.9], [1.4, 1.06], [1.49, 1.31], [1.58, 1.57], [1.64, 1.78], [1.66, 1.82], [1.82, 1.22], [1.74, 1.64], [1.9, 2.18], [1.89, 2.66], [1.7933333333333334, 1.3599999999999999], [1.7666666666666666, 1.5], [1.7933333333333332, 1.82], [1.8466666666666667, 2.0], [1.8966666666666665, 2.3400000000000003], [1.8933333333333333, 2.5], [1.66, 1.8], [1.27, 0.85]];metal.src="media/59ff2cd4fbbfc4c3b3bd.webp";
+ const metal=new Image(),grips=[[1.69, 2.0], [1.69, 2.0], [1.69, 2.0], [1.88, 1.26], [1.75, 1.45], [1.68, 1.67], [1.76, 1.92], [1.9, 2.1], [1.92, 2.3], [1.9, 2.48], [1.84, 2.64], [1.68, 1.75], [1.86, 1.75], [1.9, 1.75], [1.94, 1.75], [1.82, 1.75], [1.76152768246796, 1.66139647195677], [1.9422922389298198, 1.68894784900498], [2.10548015117857, 1.71827547169733], [2.24862262605992, 1.74929008691818], [2.36960079730096, 1.78184980045132], [2.46668314405273, 1.81576629387342], [2.5385561016756197, 1.85081219428108], [2.58434732068905, 1.88672939657371], [1.24, 0.78], [1.27, 0.82], [1.31, 0.9], [1.4, 1.06], [1.49, 1.31], [1.58, 1.57], [1.64, 1.78], [1.66, 1.82], [1.82, 1.22], [1.74, 1.64], [1.9, 2.18], [1.89, 2.66], [1.7933333333333334, 1.3599999999999999], [1.7666666666666666, 1.5], [1.7933333333333332, 1.82], [1.8466666666666667, 2.0], [1.8966666666666665, 2.3400000000000003], [1.8933333333333333, 2.5], [1.66, 1.8], [1.27, 0.85]];
 
  const notes=[
  'A narrow red centre holds two broad, rounded shapes apart. The shoulder line lifts sharply on one side.',
@@ -5625,7 +5667,7 @@ function makeBoard(){
  }
 }
 async function prepare(){
- if(!imgs.length)for(const src of prints){const im=new Image();im.src=src;imgs.push(im)}
+ if(!metal.src)metal.src='media/59ff2cd4fbbfc4c3b3bd.webp';if(!imgs.length)for(const src of prints){const im=new Image();im.src=src;imgs.push(im)}
  await Promise.all(imgs.map(im=>im.decode()));
  cut();
  if(!grid.children.length)for(let i=0;i<6;i++){
@@ -5742,10 +5784,10 @@ function enterStudy(push=true){
  if(shelf.open)shelf.close();
  const frame=itFrame=document.createElement('iframe');
  frame.title='Inclusive Threads — garment study and drawings';
- frame.src='inclusive-threads.html'+(sound.hidden||sound.getAttribute('aria-pressed')!=='true'?'#silent':'');
+ frame.src='inclusive-threads.html'+(motion.matches?'?still':'')+(sound.hidden||sound.getAttribute('aria-pressed')!=='true'?'#silent':'');
  frame.allow='autoplay';inclusive.replaceChildren(frame);
  inclusive.showModal();frame.focus();
- if(push)try{history.pushState({itStudy:true},'','#inclusive-threads')}catch{}
+ if(push)recordWork(11,{itStudy:true})
 }
 function exitStudy(pop=false){
  if(!itFrame)return;
@@ -5767,6 +5809,8 @@ window.addEventListener('popstate',()=>{
 });
 el('itJump').onclick=()=>enterStudy();
 function showFashion(i){
+ if(i===1){finishJump();cells[1].click();return}
+ if(i!==3)markCollection(i+8,()=>shelf.close());
  if(i===3){kgTwist.stop();enterStudy();return}
  if(i!==2)kgTwist.stop();
  collection=i;focusFrame(i,true);
@@ -5794,7 +5838,7 @@ cells.forEach((a,i)=>{
  });
 });
 el('backRoll').onclick=()=>{if(shelf.classList.contains('inspecting'))enlarge(false);else shelf.close()};
-shelf.addEventListener('close',()=>{enlarge(false);focusFrame(collection,true);cells[collection].focus({preventScroll:true})});
+shelf.addEventListener('close',()=>{if(el('ii26')||el('ftFold26')||itFrame)return;if(!shelf.open&&[8,10,12].includes(closingWork?.i))collectionClosed(closingWork.i);enlarge(false);focusFrame(collection,true);cells[collection].focus({preventScroll:true})});
 shelf.addEventListener('cancel',e=>{if(shelf.classList.contains('inspecting')){e.preventDefault();enlarge(false)}});
 el('turnProject').onclick=()=>showFashion((collection+1)%cells.length);
 el('beforePlate').onclick=()=>pageOfBook(viewNo-1);
@@ -5823,7 +5867,9 @@ function chooseContact(n){
  el('announcement').textContent=places[contactId]+'. Contact Kiera.';
  motor(0);if(actor.live&&!actor.busy&&!motion.matches)actor.sequence({...act.point(),quiet:true})
 }
-el('contactSheet').querySelector('img').src=getPrint(plates[0][1][0]);
+const contactPhoto=el('contactSheet').querySelector('img');
+contactPhoto.addEventListener('error',()=>{contactPhoto.src=cells[0].querySelector('img').dataset.file},{once:true});
+contactPhoto.src=getPrint(plates[0][1][0]);
 el('dialogue').querySelector('img').src=helloShot;
 el('prevContact').onclick=()=>chooseContact(contactId-1);
 el('nextContact').onclick=()=>chooseContact(contactId+1);
@@ -6050,8 +6096,8 @@ function cameraMove(t,p,x,y,rw,rh,weight,groundY,id){
    refresh.lastChild.textContent='Back';
    refresh.setAttribute('aria-label','Back to Projects');
    try{
-    if(history.state?.kgDress||history.state?.kgRoyal||history.state?.kgPair){backStack=true;return}
-    history.pushState(numTape>=2?{kgPair:numTape}:numTape===1?{kgRoyal:1}:{kgDress:1},'');backStack=true
+    if(history.state?.work===numTape){returnIndex=numTape;backStack=true;return}
+    recordWork(numTape,numTape>=2?{kgPair:numTape}:numTape===1?{kgRoyal:1}:{kgDress:1});backStack=true
    }catch{}
  }
  function endTapeHistory(){
@@ -6333,9 +6379,11 @@ const rewind=[
 function result(files){
  const confirmed=category=>files.some(f=>f.kind===category&&f.confirmed&&f.available);
  if(files.some(f=>f.confirmed&&!f.available))return 'Import Error';
- if(files.some(f=>!f.confirmed))return 'Needs Match Review';
+ if(files.some(f=>!f.confirmed||!['PowerPoint','Transcript'].includes(f.kind))||
+    new Set(files.map(f=>f.kind)).size!==files.length)return 'Needs Match Review';
  return confirmed('PowerPoint')?(confirmed('Transcript')?'Ready for Note Generation':'Waiting for Transcript'):'Waiting for PowerPoint'
 }
+document.addEventListener('kg-source-check',e=>{e.detail.out=result(e.detail.files)});
 const lesson={hire:60,ticket:10,guest:4};
 function solve(state,{hire,ticket,guest}){
  if(state!=='Ready for Note Generation'||!Number.isFinite(guest)||guest>=ticket)return null;
@@ -7002,7 +7050,7 @@ window.KGscenes.film={html,lines,frame,init,rewind}
     const measure=width==null?'No width':width+' cm';
     const title=['Vinted','eBay','Vinted'][i]+' · UK 8 · '+measure;
     const text=full?title:'UK 8 · '+measure;
-    const verdict=status==='Unknown'?'Check width':status;
+    const verdict=status==='Unknown'?'Check width':status==='Within fit'?'Fit OK · check condition':status;
     return '<div class="cr-row'+(full&&status==='Within fit'?' cr-hit':'')+'">'+img(n)+'<div><strong>'+text+'</strong>£'+price+' + £'+post+' post<br><em>£'+total+' · '+verdict+'</em></div></div>';
   }).join('');
   const html=`<style>${styles}</style>
@@ -7058,6 +7106,7 @@ window.KGscenes.film={html,lines,frame,init,rewind}
         reason=second.status==='Over budget'?'Post takes £'+second.price+' over £'+limit+'.':
           second.fit==='Unknown'?'Same label. No width to check.':'The cheaper one is 4 cm too narrow.';
       }else if(second.status==='Unknown')reason='In budget, but width is missing.';
+      if(!matches(n,limit).some(x=>x.status==='Within fit'))reason='No match. '+reason;
       all('button[data-look]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.look)===n));
       all('button[data-cap]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.cap)===limit));
       $('live').innerHTML='<div class="cr-ref">'+axis(n)+' · '+reference[n]+' cm ± 2 cm</div>'+examples(n,limit,true)+'<div class="cr-feedback">'+reason+'</div>';
@@ -7149,7 +7198,10 @@ const rewind=[
  ['Decide where to stop','The test stops if the size is unavailable or the shop demands an account. A guest total within budget ends the test before payment. This practice shop uses fixed examples. It never visits a store or places an order.']
 ];
 const sizes=[6,8,10,12,14],conditions=['Guest checkout','Size 8 sold out','Account required','£38 delivery'];
+document.addEventListener('kg-checkout-check',e=>{const d=e.detail;d.out=test(d.size,d.cap,d.rule).slice(0,2).join(' · ')});
 function test(size,cap,rule){
+ if(![6,8,10,12,14].includes(size)||!Number.isFinite(cap)||cap<0||![0,1,2,3].includes(rule))
+   return ['Check inputs','Check the requested size, budget and checkout condition.','Brief'];
  const total=34+(rule===3?38:4);
  if(rule===1&&size===8)return ['Sold out','UK 8 is unavailable. Keep the requested size.','Stock check'];
  if(rule===2)return ['Account required','Guest checkout is missing. Stop before registration.','Sign in'];
@@ -7508,7 +7560,7 @@ const PLAYER_MARKUP="<style>\n:host{color-scheme:light}*{box-sizing:border-box} 
 function buildTheatre(createTilt,sprites,titles,playlist,onExit){
  const container=document.createElement('div');document.body.append(container);
  const shadow=container.attachShadow({mode:'open'});shadow.innerHTML=PLAYER_MARKUP;
- const $=id=>shadow.getElementById(id), dialog=$('room'), stage=$('stage'),wrap=$('wrap'),root=$('scene'),audio=$('soundtrack'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const $=id=>shadow.getElementById(id), dialog=$('room'), stage=$('stage'),wrap=$('wrap'),root=$('scene'),audio=$('soundtrack'),motion=portfolioMotion;
  const el=id=>['folio','directions','tiltWords','glass'].includes(id)?{getBoundingClientRect:()=>new DOMRect(0,0,id==='folio'?1000:0,id==='folio'?625:0)}:$(id);
  let active='',scene,s,ctx,frameId,pausedForNotes,box,poseOld='',stamp=0,clock=0,override='',until=0,prev='',gameClock=0,voice='',lastTick=0,voiceID=0;
  let muted=false;
@@ -7569,7 +7621,7 @@ function buildTheatre(createTilt,sprites,titles,playlist,onExit){
  function finish(){audio.pause();s.t=30;s.done=true;s.playing=false;gameClock=performance.now();until=0;poseOld='';render()}
  function toggle(){if(s.playing)pause();else play()}
  function notes(){if($('notes').hidden){pausedForNotes=s.playing;pause();$('notes').hidden=false;$('resume').focus()}else{$('notes').hidden=true;$('behind').focus();if(pausedForNotes)play()}}
- function sound(v){audio.muted=muted=s.muted=v;$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',String(!v));root.querySelectorAll('video,audio').forEach(v=>{if(muted)v.muted=true});render()}
+ function sound(v){audio.muted=muted=s.muted=v;try{localStorage.setItem('kg-silent',v?'1':'0')}catch{}$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',String(!v));root.querySelectorAll('video,audio').forEach(v=>{if(muted)v.muted=true});render()}
  function close(){
  if(!active)return;cancelAnimationFrame(frameId);audio.pause();s.playing=false;root.querySelectorAll('video,audio').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});scene.destroy?.(s);root.replaceChildren();audio.onended=null;audio.removeAttribute('src');audio.load();dialog.close();active='';onExit(muted)
  }
@@ -7621,7 +7673,7 @@ function kgWatch(index,auto){
  if(kgCinema.active||screening.active)return;
  finishJump();selectTape(index);actor.stop();
  const key=kgKeys[kgBank*4+index];
- try{history.pushState({kgWatch:key},'','#'+key)}catch{}
+ recordWork(kgKeys.indexOf(key),{kgWatch:key})
  kgCinema.open(key,auto,sound.getAttribute('aria-pressed')!=='true')
 }
 window.addEventListener('popstate',e=>{
@@ -7639,49 +7691,146 @@ const cutNotes=[
  ['Curio','Visual search & fit criteria','The jacket is £49.99. Can I buy it for £50?','I wanted to search from a magazine photo. A size label alone can’t tell me whether a vintage jacket will fit. My reference is a jacket I already own, measured flat.','Compare the sample prices after postage. Check which listing has the width you need and which leaves fit unknown. Open Curio to try your own photo.','Sample listings','https://curio-vintage-finder.kieragordon.chatgpt.site/'],
  ['Tillie','Shopping agent evaluation','A £34 dress passes the price filter. Checkout tells a different story.','I gave a mystery shopper a size, a budget and a stopping point. It must spot missing stock, a forced account or an over-budget total before it reaches payment.','Keep UK 8 and £50 fixed. Switch delivery from £38 to £4. Compare the two receipts. These are controlled examples and no orders are sent.','Practice checkout']
 ];
+const workKeys=[...kgKeys,'indigo','fungi','twisted','inclusive-threads','urban'];
+cutNotes.push(
+ [jobs[0],'Design, sampling and construction','What holds a pleated shoulder up?','The wadding test lost the shape. I used wire to support the folds. Compare the shoulder on the finished dress with the silhouette studies in my sketchbook.','Open Rewind for the process. The finished shoulder shows the effect. Durability in wear remains untested here.','Made garment'],
+ [jobs[1],'Fashion design and comparative AI studies','Where did the sleeve lose volume?','I moved a paper fan around the body, then developed the gathers. The edge of the made sleeve narrows sooner than the drawing. I preferred it on paper.','Follow the six illustrated looks through paper, textile and garment tests. The optional AI study shows alternatives, without a second physical fitting.','Drawing & make'],
+ [jobs[2],'Concept and fashion illustration','How does a tangle become a silhouette?','I translated overlapping lines into layers and padded shapes. Follow one outline across six illustrations, then compare the front and back technical views.','These are design studies. Construction and fit would need a physical sample.','Illustrations'],
+ [jobs[3],'Inclusive garment design','Where can a garment come apart?','I explored detachable sections in the top and skirt. Check the join against the original illustrations and technical drawings before trying the simulated movement.','The interactive model estimates drape. Wearer comfort, reach and ease of dressing need a wearer trial.','Drawings & study'],
+ [jobs[4],'Print development during my internship','What happens between the motifs?','I developed repeats from hand-drawn marks. Compare the grids and diamonds with the floral repeat, then look at the shapes left in the gaps.','These are my pattern studies for Urban Yuppi. Production, sales and wider team decisions are outside this record.','Print studies']
+);
+let closingWork=null,launching=false,returnIndex=-1;
+function recordWork(i,state={}){
+ returnIndex=i;const slot=workKeys.indexOf(location.hash.slice(1));
+ const next={...state,work:i,origin:slot>=0?history.state?.origin:location.hash};
+ history[slot>=0?'replaceState':'pushState'](next,'','#'+workKeys[i])
+}
+function collectionClosed(i,back=true){
+ if(closingWork?.i===i)closingWork=null;
+ if(back&&history.state?.work===i)history.back()
+}
+function markCollection(i,close){
+ closingWork={i,close};recordWork(i)
+}
+function launchWork(i,auto=false){
+ const base=i<8?'projects':'fashion';
+ if(quick.open)quick.close();
+ launching=true;
+ try{
+ if(chapter!==base)begin(base);
+ finishJump();
+ if(i<8){
+   kgFlip(+(i>=4),i%4);
+   if(i>=3)kgWatch(i%4,auto);else screening.choose(i,true)
+ }else cells[i-8].click()
+ }finally{launching=false}
+}
 const quick=document.createElement('dialog');quick.id='kgIndex';quick.setAttribute('aria-label','Kiera Gordon, selected work');
-quick.innerHTML='<section class="idxSheet"><header><span>Kiera Gordon &nbsp; / &nbsp; Creative prompt engineer</span><button type="button" id="idxClose">Close ×</button></header><main><article><p class="iKicker">Selected work</p><h2 id="iName"></h2><p id="iBy"></p><h3 id="iProblem"></h3><p id="iDecision"></p><p id="iTest"></p><footer><button id="iPlay"></button><a id="iLive" target="_blank" rel="noopener">Open project</a></footer></article><nav aria-label="Choose a case study"></nav></main><address>Edinburgh, UK <a href="mailto:kieragordn@gmail.com">kieragordn@gmail.com</a></address></section>';
+quick.innerHTML='<section class="idxSheet"><header><span>Kiera Gordon &nbsp; / &nbsp; Fashion &amp; AI</span><button type="button" id="idxClose">Close ×</button></header><main><article><p class="iKicker">Selected work</p><label class="kgPref"><input type="checkbox" id="quiet"> Reduce motion</label><h2 id="iName"></h2><p id="iBy"></p><h3 id="iProblem"></h3><p id="iDecision"></p><p id="iTest"></p><div id="proof"></div><footer><button id="iPlay"></button><a id="iShare" target="_blank" rel="noopener">Project link ↗</a><a id="iLive" target="_blank" rel="noopener">Open project</a></footer></article><nav aria-label="Choose a case study"></nav></main><address>Edinburgh, UK · Fashion and AI enquiries <a href="mailto:kieragordn@gmail.com">kieragordn@gmail.com</a></address></section>';
 document.body.append(quick);
 const idx=sel=>quick.querySelector(sel);
 let caseId=0;
 function caseAt(i){
- caseId=i;
+ caseId=i;proof(i);
  const [name,by,question,decision,test,type,link]=cutNotes[i];
  idx('#iName').textContent=name;idx('#iBy').textContent=by;
  idx('#iProblem').textContent=question;idx('#iDecision').textContent=decision;idx('#iTest').textContent=test;
- idx('#iPlay').textContent='Play tape '+num(i);
+ idx('#iPlay').textContent=i<8?'Play tape '+num(i):'View collection';
+ idx('#iShare').href='#'+workKeys[i];
+ idx('#iShare').setAttribute('aria-label','Open permanent link for '+name+' in a new tab');
  idx('#iLive').hidden=!link;if(link)idx('#iLive').href=link;else idx('#iLive').removeAttribute('href');
  for(const b of quick.querySelectorAll('[data-study]'))b.setAttribute('aria-pressed',String(+b.dataset.study===i));
 }
-for(const i of [0,1,5,6,3,4,7,2]){
- const b=document.createElement('button');b.type='button';b.dataset.study=i;
- b.innerHTML='<small>'+num(i)+'</small><span>'+cutNotes[i][0]+'</span><em>'+cutNotes[i][5]+'</em>';
- b.onclick=()=>{caseAt(i); if(innerWidth<760)idx('article').scrollIntoView({block:'start'})};
- idx('nav').append(b)
+for(const i of [0,8,1,9,5,10,6,11,3,12,4,7,2]){
+ const row=document.createElement('div'),b=document.createElement('button'),notes=document.createElement('button');
+ b.type='button';b.dataset.study=i;
+ b.innerHTML='<small>'+(i<8?'V':'F')+num(i%8)+'</small><span>'+cutNotes[i][0]+'</span><em>'+cutNotes[i][5]+'</em>';
+ b.onclick=()=>{caseAt(i);launchWork(i,true)};
+ notes.type='button';notes.dataset.notes=i;notes.textContent='Notes';notes.setAttribute('aria-label','Decision and evidence for '+cutNotes[i][0]);
+ notes.onclick=()=>{caseAt(i);idx('article').focus({preventScroll:true});idx('article').scrollIntoView({block:'start',behavior:'instant'})};
+ row.append(b,notes);idx('nav').append(row)
 }
+idx('article').tabIndex=-1;
+const quiet=idx('#quiet');
+function reflectMotion(){quiet.checked=motion.matches;quiet.disabled=systemMotion.matches}
+quiet.onchange=()=>{try{localStorage.setItem('kg-quiet',quiet.checked?'1':'0')}catch{}adapt()};
+motion.addEventListener('change',reflectMotion);reflectMotion();
 const idxBtn=el('kgRead');
-function openIndex(i){
- caseAt(i);quick.showModal();quick.scrollTop=0;idx('#idxClose').focus({preventScroll:true})
+const evidence=[
+ ['Wardrobe prototype','A pass requests a different combination and leaves the garment in the wardrobe. A save keeps the pairing. Try both, then check which pair you can plan for Friday. This is your preference test. A recorded comparison from Kiera is still needed.'],
+ ['Script edit and GPS simulation','Before, the opening spent 76 seconds setting up a landmark search. The 31-second edit starts with a missing sister. Rewind lets you compare the hooks. The map tests the wait rule with simulated readings.'],
+ ['Team prototype','Starting with a city removes the need to know a label. The studio price preview exposes the markup before listing. These are responses to a design hypothesis. A customer interview or usability result is still needed.'],
+ ['Motion direction','Compare the same instant in the two jumps. A fixed shoulder leaves the elbow and spring to carry the movement. Try repeating a move in the director controls. The same actor appears on the fashion rail.'],
+ ['Scripted document checks','Test the missing transcript, a different week and a matching pair. Only the pair should reach review. A source match cannot prove the arithmetic or the summary correct.'],
+ ['AI takes, human edit','Play both cuts. Hold the reaction longer, then replay it at the original pace. Listen for the moment the reply lands. The edits keep dialogue attached to its shot. There is no audience preference data.'],
+ ['Sample stock','A £45 listing plus £4 postage clears £50. Lower the limit and check again. Width is only one fit check. Condition needs separate evidence before a purchase.'],
+ ['Scripted checkout','The same £34 item totals £72 or £38 depending on delivery. Try the account and missing-stock cases too. A successful check stops before payment.'],
+ ['Construction evidence','Page 76 compares the support tests. Inspect the edge on the fitting page against the sketch. These are working pages, without a verified dimensioned production pattern.',[['Silhouettes · 75','media/0c17ff4ee91e48336e5b.webp'],['Support · 76','media/42c524988c39550fe742.webp'],['Fitting · 79','media/72d2d1a485a711466a31.webp']]],
+ ['Fashion first','Follow the outside curve from the line-up to Look 05. The optional comparator measures a projected outline. It cannot establish how the cloth will move.',[['Original line-up','media/8944a352b39c615e6de5.webp'],['Garment page','media/f1b04b96625233a6aac5.webp']]],
+ ['Original drawings','Look 02 uses the shorter diagonal opening. Track how it leaves more of the arms wrapped in red. The technical views describe the shape. They do not establish a tested size range.',[['Six looks','media/f62edb6e140faed9ec4e.webp'],['Construction','media/17974a42424305501302.webp']]],
+ ['Originals and simulation','Look at the front and back views before separating the sections. Use the flats to trace the joins if 3D is unavailable. A real dressing task would need consent and a physical sample.',[['Illustrations','inclusive/lineup.png'],['Technical flats','inclusive/flats.png']]],
+ ['Internship work','Trace the black motif to the edge and compare how the spacing changes in the grid experiments. The links show my repeat development.',[['Geometry','media/c06dc19316f50b58b8eb.webp'],['Positive and negative','media/e44f063fbe4a13caddf9.webp'],['Repeat','media/80d54bcf79843f19fcae.webp']]]
+];
+function proof(i){
+ const [kind,text,links=[]]=evidence[i],area=idx('#proof');
+ area.replaceChildren();
+ const h=document.createElement('strong');h.textContent=kind;area.append(h,document.createElement('br'),text);
+ if(i===4||i===7){
+  const form=document.createElement('form');
+  form.className='tryRule';
+  const docs=i===4;
+  form.innerHTML=(docs?
+   '<label>Week 06 slides <select name="slides"><option>One</option><option>Missing</option><option>Duplicate</option><option>Unreadable</option></select></label><label>Transcript <select name="transcript"><option>Week 06</option><option>Week 07</option><option>Missing</option><option>Duplicate</option><option>Unreadable</option></select></label>':
+   '<label>UK size <select name="size"><option>8</option><option>6</option><option>10</option><option>12</option><option>14</option></select></label><label>Limit £ <input name="cap" type="number" min="0" step="0.01" value="50" required></label><label>Scenario <select name="scenario"><option>Guest · £4 delivery</option><option>UK 8 unavailable</option><option>Account required</option><option>£38 delivery</option></select></label>')+
+   '<button type="submit">Check sample</button><output aria-live="polite"></output><small>Local rules only. No AI model, uploads or orders.</small>';
+  form.onsubmit=e=>{
+   e.preventDefault();const detail={},f=new FormData(form);
+   if(docs){
+    detail.files=[];
+    for(const [key,kind] of [['slides','PowerPoint'],['transcript','Transcript']]){
+      const val=f.get(key);
+      if(val==='Missing')continue;
+      for(let n=0;n<(val==='Duplicate'?2:1);n++)detail.files.push({kind,confirmed:val!=='Week 07',available:val!=='Unreadable'})
+    }
+   }else Object.assign(detail,{size:+f.get('size'),cap:+f.get('cap'),rule:form.elements.scenario.selectedIndex});
+   document.dispatchEvent(new CustomEvent(docs?'kg-source-check':'kg-checkout-check',{detail}));
+   form.querySelector('output').textContent=detail.out
+  };area.append(form)
+ }
+ for(const [title,url] of links){
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=title+' ↗';area.append(a)
+ }
 }
-idxBtn.onclick=()=>openIndex(chapter==='projects'?kgBank*4+tapeChoice:0);
+
+function openIndex(i,back=false){
+ if(location.hash!=='#index')history.pushState({idx:true},'','#index');
+ caseAt(i);if(!quick.open)quick.showModal();quick.scrollTop=0;
+ if(back){const b=idx('[data-study="'+i+'"]');b.focus();b.scrollIntoView({block:'nearest'})}
+ else idx('#idxClose').focus({preventScroll:true})
+}
+idxBtn.onclick=()=>openIndex(chapter==='projects'?kgBank*4+tapeChoice:chapter==='fashion'?selected+8:0);
 idx('#idxClose').onclick=()=>quick.close();
+quick.addEventListener('close',()=>{if(!quick.open&&location.hash==='#index'){
+ if(history.state?.idx)history.back();else history.replaceState(null,'','#'+(chapter||'home'));
+ idxBtn.focus({preventScroll:true})
+}});
 quick.addEventListener('keydown',e=>e.stopPropagation());
 quick.addEventListener('click',e=>{if(e.target===quick)quick.close()});
-idx('#iPlay').onclick=()=>{
- quick.close();if(chapter!=='projects')begin('projects');finishJump();kgFlip(+(caseId>=4),caseId%4);
- if(caseId>=3)kgWatch(caseId%4,true);else screening.choose(caseId,true)
-};
+idx('#iPlay').onclick=()=>launchWork(caseId,true);
+window.addEventListener('popstate',()=>{
+ const key=location.hash.slice(1),i=workKeys.indexOf(key);
+ if(closingWork&&closingWork.i!==i)closingWork.close();
+ if(key==='index'){openIndex(returnIndex>=0?returnIndex:caseId,true);return}
+ if(quick.open)quick.close();
+ if(i>=8&&i!==11&&closingWork?.i!==i)launchWork(i);
+ if(i<0&&['home','projects','fashion','contact',''].includes(key)&&chapter!==(key==='home'?'':key)&&!screening.active)begin(key==='home'?'':key)
+});
 window.addEventListener('load',()=>{
- if(chapter)return;
- const hash=location.hash.slice(1),i=kgKeys.indexOf(hash);
- if(!hash||hash==='home')return;
- if(hash==='inclusive-threads'){enterStudy(false);return}
+ const hash=location.hash.slice(1),i=workKeys.indexOf(hash);
  if(hash==='index'){openIndex(0);return}
- if(hash==='fashion'||hash==='contact'){begin(hash);return}
- if(i<0&&hash!=='projects')return;
- begin('projects');kgFlip(+(i>=4),Math.max(0,i%4));
- if(i>=3){try{history.replaceState(null,'','#projects')}catch{}kgWatch(i%4,false)}
- else if(i>=0){finishJump();selectTape(i);tapes[i].focus({preventScroll:true})}
+ if(i<0){if(['fashion','contact','projects'].includes(hash))begin(hash);return}
+ if(history.state?.work!==i)history.replaceState(null,'',i<8?'#projects':'#fashion');
+ launchWork(i)
 },{once:true});
 
 
@@ -7756,7 +7905,7 @@ function mount(){
   return epoch
  }
  function restore(focus=true){
-  if(!current)return;reset();managed.abort();current=null;tap.inert=false;
+  if(!current)return;collectionClosed(8,focus);reset();managed.abort();current=null;tap.inert=false;
   if(zoom.open)zoom.close();root.remove();
   for(const [node,visibility,inert,transform,opacity] of store){node.style.visibility=visibility;node.inert=inert;node.style.transform=transform;node.style.opacity=opacity}
   if(chapter==='fashion'){
@@ -7764,7 +7913,7 @@ function mount(){
     if(focus)cells[0].focus({preventScroll:true})
   }
  }
- current={restore};
+ current={restore};markCollection(8,()=>restore(true));
  if(typeof jumpJob!=='undefined'&&jumpJob)finishJump();
  focusFrame(0);actor.stop();
  for(const n of originals)n.inert=true;
@@ -8526,8 +8675,8 @@ function mount(){
    if(mode==='lighting')enterWall(false);else if(mode==='entrance')land(true);else if(mode==='wall'&&showAll){cancelHanging();actBtn('start').focus({preventScroll:true})}
  }
  function exit(where){
-  restore(true);
-  if(where==='nextProject')showFashion(1);
+  restore(where==='return');
+  if(where==='nextProject')cells[1].click();
   if(where==='book')showFashion(0)
  }
  function handle(e){
@@ -8670,7 +8819,7 @@ document.addEventListener('click',event=>{
  const fromPrevious=hit.id==='turnProject'&&collection===4&&shelf.open;
  if(hit!==cells[0]&&!(hit.id==='fashionOpen'&&selected===0)&&!fromPrevious)return;
  event.preventDefault();event.stopImmediatePropagation();startMotor();
- if(fromPrevious){collection=0;shelf.close();strip.scrollTop=0}
+ if(fromPrevious){closingWork=null;collection=0;shelf.close();strip.scrollTop=0}
  mount()
 },true)
 })();
@@ -8680,7 +8829,7 @@ document.addEventListener('click',event=>{
 ;(()=>{
  'use strict';
  const chapters=[{"key":"shape","name":"Shape","source":"Kiera Gordon  /  Planning the reveal","quote":"Because the in between is the most important part","body":"Six silhouettes. One dress. Wadding alone couldn’t hold the shoulder in drawing 05. Kiera tested wire and tried several seam placements. Trace the edges of the red toile through to the finished denim.","detail":"Who made what","note":"Kiera Gordon designed and made the dress, directed Tilt’s performance and reviewed each version. She used Codex to turn her directions into a working prototype, test it in Edge and revise the interactions."},{"key":"click","name":"Click","source":"Kiera Gordon  /  Reviewing V2","quote":"It feels like when I click on it, something should happen","body":"Tilt’s nudge invited a tap. V2 changed the angle on the rail. Kiera wanted a reveal. Now one tap brings the dress forward, a drag turns it and a second tap opens the sketchbook.","detail":"How the turn works","note":"Codex used three photographic views from the original work. The transition simulates a turn between them. We checked front, side and back with a mouse and emulated touch. The viewer can only inspect the angles that were photographed.","v":"V2","before":"On the rail","after":"Close up"},{"key":"push","name":"Weight","source":"Kiera Gordon  /  Reviewing V2","quote":"I feel like it should be so much more extravagant, both hands really.","body":"The rail glided away while Tilt pointed. Kiera wanted it to feel heavy. Watch him plant his feet in V4. Both hands brace against the post before his spring releases.","detail":"How the push works","note":"Codex reused Tilt’s body and joint artwork. Both hands follow the moving post. Drag the playback control slowly to see how his spring compresses before the rail accelerates.","v":"V2","before":"One hand","after":"Two hands"},{"key":"light","name":"Light","source":"Kiera Gordon  /  Reviewing V3","quote":"And then he does a little boogie.","body":"Codex suggested shortening the blackout. Kiera kept the pause and changed the joke. Tilt looks up, realises the spotlight is on him and starts dancing. The pale bands disappear.","detail":"Where we disagreed","note":"Codex on V3 — “However, the blackout lasts too long in the recording.” Kiera kept the 1.16-second hold in both scripts. The time it takes the wall to appear also depends on the device.","v":"V3","before":"The bow","after":"The boogie"},{"key":"wall","name":"Wall","source":"Kiera Gordon  /  Reviewing V3","quote":"I like seeing the wall and being able to click and see it closely.","body":"V3 chose the shoulder study for you. To Kiera it felt like landing on a random page. In V4 Tilt pins up the last photograph, then steps aside. The wall waits for you.","detail":"What we tested","note":"Codex removed the 1.54-second timer. In Edge we waited past it, scrolled, then selected a study. The wall held until the click and the chosen study opened. Whether visitors find it easier still needs a human test.","v":"V3","before":"Auto-open","after":"Your choice"}],files={"back.webp":"media/26e353a8b2b16ad09c08.webp","click.mp4":"media/b608fb9a1d5717f8d263.mp4","click.webp":"media/aa6b0cbf82bbfc0d6cea.webp","drawing.webp":"media/19c5f7518179f8c29872.webp","light.mp4":"media/f2989060319e78efe67e.mp4","light.webp":"media/b0f5d30a79d11cdb8ba8.webp","push.mp4":"media/75d7d3ceb5fa7a9a8b1b.mp4","push.webp":"media/7a8acacaa8da84af2ac4.webp","test.webp":"media/e556995a1a4355a3eb56.webp","wall.mp4":"media/1cd89a594406824c0037.mp4","wall.webp":"media/9bcc3abd249654f2c11a.webp","wire.webp":"media/e83f9422ab50dfd2ce44.webp"},styles="/* Only descendants of the Indigo V4 scene. */\n#ii26 .ir-trigger{display:none;align-items:center;gap:.5em;position:absolute;left:13ch;top:50%;translate:0 -50%;white-space:nowrap;padding:0 .18em}\n#ii26:is([data-mode=rail],[data-mode=wall]) .ir-trigger{display:inline-flex}\n#ii26 .ir-trigger svg{width:1.08em;height:.77em}\n#ii26 .ir-screen{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;overflow:auto;overscroll-behavior:contain;background:var(--stock);color:var(--ui);margin:0;padding:0;border:0;font:400 clamp(13px,1.04vw,18px)/1.42 var(--mono);letter-spacing:-.02em;text-align:left;touch-action:pan-y pinch-zoom}\n#ii26 .ir-screen::backdrop{background:var(--stock)}\n#ii26 .ir-screen:not([open]){display:none!important}\n#ii26 .ir-page{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;align-items:center;max-width:2050px;margin:auto;padding:max(var(--cap),env(safe-area-inset-top)) var(--edge) max(var(--cap),env(safe-area-inset-bottom))}\n#ii26 .ir-top,#ii26 .ir-nav{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;min-height:46px;gap:1vw}\n#ii26 .ir-top{border-bottom:1px solid color-mix(in srgb,currentColor 36%,transparent);padding-bottom:.5em}\n#ii26 .ir-close,#ii26 .ir-prev{justify-self:start}\n#ii26 .ir-count,#ii26 .ir-next{justify-self:end}\n#ii26 .ir-name,#ii26 .ir-count,#ii26 .ir-source,#ii26 .ir-ref{white-space:pre-wrap;letter-spacing:.02em}\n#ii26 .ir-spread{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:5vw;padding:clamp(16px,4vh,66px) 1.6vw;align-items:center}\n#ii26 .ir-media{min-width:0;display:grid;align-items:center}\n#ii26 .ir-studio,#ii26 .ir-projector{width:100%;max-width:98dvh;justify-self:center}\n#ii26 .ir-studio{max-width:86dvh}\n#ii26 .ir-mount{position:relative;width:100%;aspect-ratio:1.5;margin:0 auto 1.5em}\n#ii26 .ir-study{position:absolute;box-shadow:0 .32em .7em #32191238,.05em .08em .12em #32191238;background:#fff;color:var(--chocolate);padding:1%;margin:0;font:inherit}\n#ii26 .ir-study img{width:100%}\n#ii26 .ir-study figcaption{font-size:.95em;text-align:center;line-height:1.8;padding-top:.2em}\n#ii26 .ir-drawing{width:20%;left:3%;top:6%;rotate:-5deg}\n#ii26 .ir-test{width:30%;top:0;left:22%;rotate:3deg}\n#ii26 .ir-wire{width:27%;left:31%;top:50%;rotate:-5deg}\n#ii26 .ir-back{width:41.6%;right:2.4%;top:17%;rotate:4deg}\n#ii26 .ir-ref{text-align:center}\n#ii26 .ir-back:before,#ii26 .ir-drawing:before{content:\"\";position:absolute;top:-1.5%;left:31%;width:39%;height:6%;background:var(--blue);opacity:.82;rotate:-10deg}\n#ii26 .ir-drawing:before{width:66%;left:14%;height:4%;rotate:12deg}\n#ii26 .ir-versions,#ii26 .ir-transport{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:1em}\n#ii26 .ir-versions button{white-space:nowrap}\n#ii26 .ir-versions button[aria-pressed=true],#ii26 .ir-list button[aria-current=step]{text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1.5px}\n#ii26 .ir-before{justify-self:start}\n#ii26 .ir-after{justify-self:end}\n#ii26 .ir-film{position:relative;background:var(--chocolate);padding:2.9% .8%;box-shadow:0 .3em .65em #32191224}\n#ii26 .ir-film:before,#ii26 .ir-film:after{content:\"\";position:absolute;left:1.2%;right:1.2%;height:2%;background:repeating-linear-gradient(90deg,var(--butter) 0 2.1%,transparent 2.1% 4.45%)}\n#ii26 .ir-film:before{top:1.6%}\n#ii26 .ir-film:after{bottom:1.6%}\n#ii26 .ir-aperture{position:relative;width:100%;aspect-ratio:2;overflow:hidden;display:grid;place-items:center}\n#ii26 .ir-aperture video,#ii26 .ir-aperture img{display:block;position:absolute;width:100%;height:auto;max-width:none;top:50%;left:0;translate:0 -50%;pointer-events:none}\n#ii26 .ir-projector[data-kind=wall] .ir-aperture{aspect-ratio:3.2}\n#ii26 .ir-projector[data-side=both] .ir-aperture:after{content:\"\";position:absolute;inset:0 49.72%;background:var(--chocolate)}\n#ii26 .ir-projector:not([data-side=both]) .ir-aperture{aspect-ratio:1.55}\n#ii26 .ir-projector:not([data-side=both]) .ir-aperture :is(video,img){height:100%;width:auto;left:50%}\n#ii26 .ir-projector[data-side=before] :is(video,img){translate:-25% -50%;clip-path:inset(0 50% 0 0)}\n#ii26 .ir-projector[data-side=after] :is(video,img){translate:-75% -50%;clip-path:inset(0 0 0 50%)}\n#ii26 .ir-projector[data-kind=wall]:not([data-side=both]) .ir-aperture{aspect-ratio:1.6}\n#ii26 .ir-transport{grid-template-columns:7ch 1fr auto;gap:.9em;margin-top:.2em}\n#ii26 .ir-play{justify-self:start;min-width:6ch;text-align:left}\n#ii26 .ir-transport input{width:100%;min-width:0;display:block;height:42px;accent-color:var(--ui);cursor:ew-resize;padding:0;margin:0;touch-action:pan-y}\n#ii26 .ir-transport input:focus-visible{outline:2px dashed currentColor;outline-offset:1px}\n#ii26 .ir-source{margin-bottom:1.65em}\n#ii26 .ir-story .ir-quote{font:italic 400 clamp(35px,min(3.95vw,7.5dvh),90px)/.99 \"Times New Roman\",Georgia,serif;letter-spacing:-.055em;text-wrap:balance;max-width:20ch;margin:0 0 .56em -.03em;text-shadow:.022em .024em color-mix(in srgb,var(--blue) 83%,transparent)}\n#ii26 .ir-story p{font:inherit;line-height:1.52;letter-spacing:inherit;color:inherit;max-width:49ch;margin:0;text-wrap:pretty}\n#ii26 .ir-story .ir-copy{font-size:clamp(14px,1.12vw,20px)}\n#ii26 .ir-notes{margin-top:.7em}\n#ii26 button.ir-detail{text-decoration:underline;text-underline-offset:.27em;text-align:left}\n#ii26 .ir-story #ir-evidence{font-size:1em;margin-top:.25em;max-width:51ch}\n#ii26 .ir-nav{border-top:1px solid color-mix(in srgb,currentColor 36%,transparent);padding-top:.55em}\n#ii26 .ir-list{display:flex;gap:clamp(15px,3.55vw,78px);align-items:center}\n#ii26 .ir-list button{white-space:nowrap}\n#ii26 .ir-prev,#ii26 .ir-next{font-size:1.7em;line-height:1;width:44px}\n#ii26 .ir-prev{text-align:left}\n#ii26 .ir-next{text-align:right}\n@media(max-width:850px){\n #ii26 .ir-spread{gap:3vw;padding-inline:0;grid-template-columns:1.17fr 1fr}\n #ii26 .ir-versions,#ii26 .ir-transport{gap:.48em}\n #ii26 .ir-versions{font-size:12px}\n #ii26 .ir-list{gap:2vw}\n #ii26 .ir-story .ir-quote{font-size:clamp(29px,4vw,38px)}\n}\n@media(max-aspect-ratio:11/10){\n #ii26 .ir-trigger{position:static;translate:none}\n #ii26 .ir-page{padding-top:max(2.1dvh,env(safe-area-inset-top));padding-bottom:max(2dvh,env(safe-area-inset-bottom))}\n #ii26 .ir-spread{grid-template-columns:100%;align-content:center;gap:3.3dvh;padding:2.2dvh 0}\n #ii26 .ir-studio,#ii26 .ir-projector{max-width:min(100%,52dvh)}\n #ii26 .ir-studio{max-width:min(97%,46dvh)}\n #ii26 .ir-study figcaption{font-size:.85em}\n #ii26 .ir-story{width:100%;max-width:56ch;margin:auto}\n #ii26 .ir-source{margin-bottom:1em}\n #ii26 .ir-story .ir-quote{font-size:clamp(31px,min(8.3vw,4.85dvh),56px);max-width:27ch;margin-bottom:.48em}\n #ii26 .ir-story .ir-copy{font-size:clamp(14px,2vw,17px);line-height:1.41}\n #ii26 .ir-notes{margin-top:.25em}\n #ii26 .ir-list .ir-index{display:none}\n #ii26 .ir-list{gap:3.2vw}\n #ii26 .ir-screen{font-size:clamp(12px,2.9vw,16px)}\n}\n@media(max-width:680px){\n #ii26 .ir-name span,#ii26 .ir-list .ir-label{display:none}\n #ii26 .ir-list .ir-index{display:inline}\n #ii26 .ir-list{gap:0;justify-content:space-between;width:100%}\n #ii26 .ir-list button{min-width:min(11.4vw,48px)}\n #ii26 .ir-list button[aria-current=step]{background:var(--ui);color:var(--stock);text-decoration:none}\n #ii26 .ir-top,#ii26 .ir-nav{padding-block:0}\n #ii26 .ir-nav{grid-template-columns:auto 1fr auto}\n #ii26 .ir-top{grid-template-columns:1fr auto .65fr}\n #ii26 .ir-prev,#ii26 .ir-next{width:34px}\n #ii26 .ir-versions{font-size:clamp(11px,3vw,13px)}\n #ii26 .ir-study figcaption{font-size:10px}\n}\n@media(max-width:380px),(max-height:720px){\n #ii26 .ir-page{padding-block:max(1dvh,env(safe-area-inset-top)) max(1dvh,env(safe-area-inset-bottom))}\n #ii26 .ir-story .ir-quote{font-size:clamp(25px,min(7.3vw,6dvh),48px)}\n #ii26 .ir-spread{gap:2.1dvh;padding-block:1.4dvh}\n #ii26 .ir-story .ir-copy{font-size:13px}\n #ii26 .ir-source{margin-bottom:.62em}\n}\n@media(min-aspect-ratio:1101/1000) and (max-height:575px){\n #ii26 .ir-screen{font-size:12px}\n #ii26 .ir-projector{max-width:91dvh}\n #ii26 .ir-studio{max-width:82dvh}\n #ii26 .ir-story .ir-quote{font-size:clamp(22px,3.2vw,34px)}\n #ii26 .ir-name span,#ii26 .ir-list .ir-index{display:none}\n #ii26 .ir-list{gap:2.8vw}\n #ii26 .ir-top,#ii26 .ir-nav{padding:0;min-height:42px}\n #ii26 .ir-study figcaption{font-size:10px}\n #ii26 .ir-notes{margin:0}\n}\n@media(max-width:680px) and (min-aspect-ratio:1101/1000){\n #ii26 .ir-list .ir-index{display:inline}\n #ii26 .ir-versions{font-size:10px}\n}\n@media(max-width:580px) and (min-aspect-ratio:1101/1000){\n #ii26 .ir-spread{grid-template-columns:100%;gap:3vh}\n #ii26 .ir-source{white-space:normal}\n #ii26 .ir-trigger{position:static;translate:none}\n}\n#ii26 .ir-study button{min-height:0;font:inherit;padding:0 .12em}\n#ii26 .ir-study button:after{content:\"\";position:absolute;inset:0}\n#ii26 .ir-study:focus-within,#ii26 .ir-study:hover{z-index:3}\n#ii26 .ir-study:has(button:focus-visible){outline:2px dashed var(--burgundy);outline-offset:3px}\n#ii26 .ir-studio{text-align:center}\n#ii26 .ir-ref{text-decoration:underline;text-underline-offset:.26em}\n#ii26 .ir-mount.ir-inspect{--print-size:58dvh;display:grid;place-items:center;margin-bottom:.65em;aspect-ratio:auto}\n#ii26 .ir-inspect .ir-study{rotate:0deg;position:relative;inset:auto;display:block;width:min(var(--print-size),97%);padding:.45em}\n#ii26 .ir-inspect .ir-study img{width:100%;height:auto;object-fit:contain}\n#ii26 .ir-inspect .ir-study.ir-drawing{width:min(94%,calc(var(--print-size)*.33 + .55em))}\n#ii26 .ir-inspect .ir-drawing figcaption{line-height:1.12;padding:.4em 0 0}\n#ii26 .ir-inspect .ir-study:before{content:none}\n#ii26 .ir-inspect .ir-study figcaption{padding-inline:.55em}\n#ii26 .ir-screen{overflow:hidden}\n#ii26 .ir-page{min-height:0;height:100%;grid-template-rows:auto minmax(0,1fr) auto}\n#ii26 .ir-spread{height:100%;align-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:currentColor transparent;touch-action:pan-y pinch-zoom}\n#ii26 .ir-nav,#ii26 .ir-top{position:relative;z-index:1}\n#ii26 .ir-story{min-width:0}\n#ii26 .ir-story .ir-source{white-space:pre-wrap;line-height:1.42}\n@media(max-aspect-ratio:11/10){\n #ii26 .ir-studio:has(.ir-inspect){max-width:min(100%,54dvh)}\n #ii26 .ir-mount{margin-bottom:1.7em}\n #ii26 .ir-mount.ir-inspect{margin-bottom:.1em}\n}\n@media(max-width:680px) and (min-width:355px){\n #ii26 .ir-list .ir-label{display:inline}\n #ii26 .ir-list .ir-index{display:none}\n #ii26 .ir-list button{min-width:0;padding:0 .32em;font-size:clamp(11px,3vw,13px)}\n #ii26 .ir-list button[aria-current=step]{background:none;color:var(--ui);text-decoration:underline}\n #ii26 .ir-prev,#ii26 .ir-next{width:30px}\n}\n@media(max-aspect-ratio:11/10) and (max-height:650px){\n #ii26 .ir-projector{max-width:43dvh}\n #ii26 .ir-studio{max-width:38dvh}\n #ii26 .ir-versions button,#ii26 .ir-play,#ii26 .ir-ref{min-height:34px}\n #ii26 .ir-spread{gap:.6em;padding-block:.46em}\n #ii26 .ir-story .ir-quote{margin-bottom:.35em}\n #ii26 .ir-versions{font-size:10.5px}\n #ii26 .ir-study figcaption{line-height:1.35}\n #ii26 .ir-mount.ir-inspect{--print-size:45dvh}\n}\n@media(min-aspect-ratio:1101/1000) and (max-height:575px){\n #ii26 .ir-studio{max-width:76dvh}\n #ii26 .ir-mount{margin-bottom:1em}\n #ii26 .ir-mount.ir-inspect{--print-size:48dvh}\n #ii26 .ir-spread{min-width:0;padding-block:3px}\n #ii26 .ir-ref{min-height:30px}\n}",markup="\u003cdiv class=\"ir-page\">\n \u003cdiv class=\"ir-top\">\n  \u003cbutton type=\"button\" class=\"ir-close\" autofocus>← Back to dress\u003c/button>\n  \u003cdiv class=\"ir-name\" id=\"ir-name\">\u003cspan>Indigo Indonesia &nbsp; / &nbsp; \u003c/span>Rewind\u003c/div>\n  \u003cdiv class=\"ir-count\" aria-live=\"polite\" aria-atomic=\"true\">\u003c/div>\n \u003c/div>\n \u003cdiv class=\"ir-spread\">\n  \u003cdiv class=\"ir-media\">\n   \u003cdiv class=\"ir-studio\" role=\"group\" aria-label=\"Kiera’s original drawing, two shoulder tests and the finished fitting\">\n    \u003cdiv class=\"ir-mount\">\n     \u003cfigure class=\"ir-study ir-drawing\">\u003cimg alt=\"Drawing 05 with a sculptural shoulder and a long skirt\">\u003cfigcaption>\u003cbutton type=\"button\" aria-pressed=\"false\">05\u003c/button>\u003c/figcaption>\u003c/figure>\n     \u003cfigure class=\"ir-study ir-test\">\u003cimg alt=\"Red toile with the handwritten note on wadding from page 76\">\u003cfigcaption>\u003cbutton type=\"button\" aria-pressed=\"false\">No wire\u003c/button>\u003c/figcaption>\u003c/figure>\n     \u003cfigure class=\"ir-study ir-wire\">\u003cimg alt=\"A second toile with wire and the note on seam placements\">\u003cfigcaption>\u003cbutton type=\"button\" aria-pressed=\"false\">Wire\u003c/button>\u003c/figcaption>\u003c/figure>\n     \u003cfigure class=\"ir-study ir-back\">\u003cimg alt=\"The finished denim shoulder, worn and photographed from behind\">\u003cfigcaption>\u003cbutton type=\"button\" aria-pressed=\"false\">The fitting\u003c/button>\u003c/figcaption>\u003c/figure>\n    \u003c/div>\n    \u003cbutton type=\"button\" class=\"ir-ref\">Explore the prints ↗\u003c/button>\n   \u003c/div>\n   \u003cdiv class=\"ir-projector\" hidden>\n    \u003cdiv class=\"ir-versions\" role=\"group\" aria-label=\"Enlarge a version or compare both\">\n     \u003cbutton class=\"ir-before\" type=\"button\">\u003c/button>\n     \u003cbutton class=\"ir-both\" type=\"button\">Both\u003c/button>\n     \u003cbutton class=\"ir-after\" type=\"button\">\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"ir-film\">\n     \u003cdiv class=\"ir-aperture\">\n      \u003cvideo playsinline muted preload=\"metadata\" aria-describedby=\"ir-desc\" disablepictureinpicture>\u003c/video>\n      \u003cimg class=\"ir-spare\" hidden alt=\"\">\n     \u003c/div>\n    \u003c/div>\n    \u003cdiv class=\"ir-transport\">\n     \u003cbutton type=\"button\" class=\"ir-play\">Play\u003c/button>\n     \u003cinput aria-label=\"Scrub the recording\" type=\"range\" min=\"0\" max=\"1000\" step=\"1\" value=\"0\">\n     \u003cspan class=\"ir-time\">\u003c/span>\n    \u003c/div>\n   \u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"ir-story\">\n    \u003cdiv class=\"ir-source\">\u003c/div>\n    \u003ch2 class=\"ir-quote\" aria-live=\"polite\">\u003c/h2>\n    \u003cp class=\"ir-copy\" id=\"ir-desc\">\u003c/p>\n    \u003cdiv class=\"ir-notes\">\n     \u003cbutton type=\"button\" class=\"ir-detail\" aria-expanded=\"false\" aria-controls=\"ir-evidence\">\u003c/button>\n     \u003cp id=\"ir-evidence\" hidden>\u003c/p>\n    \u003c/div>\n  \u003c/div>\n \u003c/div>\n \u003cnav class=\"ir-nav\" aria-label=\"Rewind chapters\">\n   \u003cbutton type=\"button\" class=\"ir-prev\" aria-label=\"Previous chapter\">←\u003c/button>\n   \u003cdiv class=\"ir-list\">\u003c/div>\n   \u003cbutton type=\"button\" class=\"ir-next\" aria-label=\"Next chapter\">→\u003c/button>\n \u003c/nav>\n\u003c/div>";
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const motion=portfolioMotion;
  const fmt=i=>String(i).padStart(2,'0');
  let active=null;
 
@@ -9015,7 +9164,7 @@ function enter(){
  if(jumpJob)finishJump();
  active=true;
  const root=document.createElement('section');
- root.id='ftFold26';root.setAttribute('aria-label','Fungi Takeover by Kiera Gordon');
+ markCollection(9,()=>cleanup());root.id='ftFold26';root.setAttribute('aria-label','Fungi Takeover by Kiera Gordon');
  root.innerHTML='<style>'+css+'</style>'+markup;
  const q=s=>root.querySelector(s),op=k=>q('[data-op="'+k+'"]');
  const intro=q('.ft-intro'),body=q('.ft-body'),foot=q('.ft-foot'),cover=q('.ft-cover'),caption=q('.ft-caption'),stageArt=q('.ft-art'),tools=q('.ft-tools'),dlg=q('dialog'),zoom=q('.ft-zoom'),scrollbox=q('.ft-scroll');
@@ -9035,7 +9184,7 @@ function enter(){
  function focusQuietly(btn){btn.focus({preventScroll:true});if(!btn.matches(':focus-visible')||btn===op('skip')||btn===op('exit'))btn.classList.add('ft-focus');btn.addEventListener('blur',()=>btn.classList.remove('ft-focus'),{once:true})}
  function cleanup(focus=true){
   if(!active)return;
-  active=false;epoch++;cancelAnimationFrame(anim);cancelAnimationFrame(layout);ctl.abort();
+  collectionClosed(9,focus);active=false;epoch++;cancelAnimationFrame(anim);cancelAnimationFrame(layout);ctl.abort();
   if(dlg.open)dlg.close();root.remove();actor.stop();
   for(const [e,v,i] of originalState){e.style.visibility=v;e.inert=i;e.getAnimations().filter(a=>a.id==='ft-reel').forEach(a=>a.cancel())}
   if(chapter==='fashion'){setSlide(42);strip.scrollTop=prior;focusFrame(1);actor.play();if(focus)cells[1].focus({preventScroll:true})}
