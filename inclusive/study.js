@@ -59,7 +59,7 @@ function captions(){
 function stop(){
  haltSweep()
  stage.dataset.reveal='false';ticket++;cancelAnimationFrame(raf);hold=null;clock=null;track.pause();automatic=false;pose=null
- $('#play').textContent=shown?'Replay with Tilt':'Explore in 3D →';line()
+ $('#play').textContent=shown?'Replay with Tilt':(model?'Explore in 3D ↗':'Explore drawings ↗');line()
 }
 const track=new Audio('data:audio/mpeg;base64,'+tiltSprites.drVoice)
 track.preload='auto'
@@ -194,7 +194,7 @@ function reset(){
  showText('Inclusive Threads','High street on the outside, adaptable on the inside.','', 'Design development',1)
  $('#photo').src=assets['lineup.png'];reveal(!!model)
  state=[-.24,0,0,1,0];paint()
- $('#start').hidden=false;$('#play').textContent='Explore in 3D →'
+ $('#start').hidden=false;$('#play').textContent=(model?'Explore in 3D ↗':'Explore drawings ↗')
 }
 function story(){
  stop();switchPage(0);reset();react(2);automatic=true
@@ -233,7 +233,7 @@ function story(){
 function disturb(){
  stop();if(!shown){select(0);reveal(true)}else select(part)
 }
-$('#play').onclick=()=>{if(automatic||!shown||!visited.size)choose(0);else story()}
+$('#play').onclick=()=>{if(!model){go(4);return}if(automatic||!shown||!visited.size)choose(0);else story()}
 $('#start').onclick=story
 // Tilt remembers which details the visitor chose in this session. No network or storage.
 const visited=new Set(),explained=new Set()

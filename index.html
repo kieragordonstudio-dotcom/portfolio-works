@@ -1878,6 +1878,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #kgIndex h2{font:italic clamp(46px,5.35vw,92px)/.99 ClaesSerif,Georgia,serif;letter-spacing:-.06em;color:#78020c;margin:.16em 0 .18em;text-wrap:balance}
 #kgIndex h3{font:500 clamp(23px,2.12vw,34px)/1.1 DM,Arial,sans-serif;letter-spacing:-.045em;color:#321912;margin:1.15em 0 .5em;max-width:29ch;text-wrap:balance}
 #kgIndex p{max-width:57ch;margin:0 0 .8em;font-size:clamp(16px,1.24vw,21px);line-height:1.42;letter-spacing:-.012em}
+#kgIndex nav>div{display:flex;align-items:stretch}
+#kgIndex nav>div [data-notes]{display:block;width:auto;min-width:54px;font:13px/1.2 'Courier New',monospace;border-bottom:0}
+#kgIndex nav>div button{min-height:48px;gap:8px}
+#kgIndex nav>div span{font-size:clamp(19px,1.6vw,28px)}
+#kgIndex footer{flex-wrap:wrap}
+@media(max-width:1100px){#kgIndex nav>div em{display:none}}
+@media(max-width:759px){#kgIndex main nav{order:-1}#kgIndex main article{scroll-margin:16px}}
 #kgIndex nav{display:grid;position:static;width:100%;gap:0;color:#78020c}
 #kgIndex nav button{width:100%;display:grid;grid-template-columns:2.3ch 1fr auto;gap:12px;align-items:center;border-top:1px solid #78020c59;padding:0 9px;min-height:clamp(52px,8vh,84px)}
 #kgIndex nav button:last-child{border-bottom:1px solid #78020c59}
@@ -1980,7 +1987,7 @@ body[data-chapter=fashion] #set.landed #itJump{display:block;pointer-events:auto
 </g>
 </svg></span>
    </h1>
-   <p id="role">Creative Prompt Engineer</p>
+   <p id="role">Fashion designer &amp; AI creative</p>
   </div>
   <div id="performer">
    <button type="button" id="tilt" aria-label="Tilt, write Kiera Gordon" aria-pressed="false">
@@ -3469,7 +3476,7 @@ function begin(key,keyboard=false){
    const b=el('folio').getBoundingClientRect(),now=rig.getBoundingClientRect();
    origin={bx:now.left-b.left,by:now.top-b.top,bw:now.width,bh:now.height};
  }
- chapter=key;command++;
+ chapter=key;command++;if(!launching)history.replaceState(null,'','#'+(key||'home'));
  cancelAnimationFrame(jumpJob);jumpJob=0;
  cancelAnimationFrame(blinkHandle);clearTimeout(blinkTimer);cancelAnimationFrame(wristTick);wristTick=0;
  wrist=wristTarget=0;eyeOn=false;jumpFrame=0;
@@ -5745,7 +5752,7 @@ function enterStudy(push=true){
  frame.src='inclusive-threads.html'+(sound.hidden||sound.getAttribute('aria-pressed')!=='true'?'#silent':'');
  frame.allow='autoplay';inclusive.replaceChildren(frame);
  inclusive.showModal();frame.focus();
- if(push)try{history.pushState({itStudy:true},'','#inclusive-threads')}catch{}
+ if(push)recordWork(11,{itStudy:true})
 }
 function exitStudy(pop=false){
  if(!itFrame)return;
@@ -5767,6 +5774,8 @@ window.addEventListener('popstate',()=>{
 });
 el('itJump').onclick=()=>enterStudy();
 function showFashion(i){
+ if(i===1){cells[1].click();return}
+ if(i!==3)markCollection(i+8,()=>shelf.close());
  if(i===3){kgTwist.stop();enterStudy();return}
  if(i!==2)kgTwist.stop();
  collection=i;focusFrame(i,true);
@@ -5794,7 +5803,7 @@ cells.forEach((a,i)=>{
  });
 });
 el('backRoll').onclick=()=>{if(shelf.classList.contains('inspecting'))enlarge(false);else shelf.close()};
-shelf.addEventListener('close',()=>{enlarge(false);focusFrame(collection,true);cells[collection].focus({preventScroll:true})});
+shelf.addEventListener('close',()=>{if(!shelf.open&&[8,10,12].includes(closingWork?.i))collectionClosed(closingWork.i);enlarge(false);focusFrame(collection,true);cells[collection].focus({preventScroll:true})});
 shelf.addEventListener('cancel',e=>{if(shelf.classList.contains('inspecting')){e.preventDefault();enlarge(false)}});
 el('turnProject').onclick=()=>showFashion((collection+1)%cells.length);
 el('beforePlate').onclick=()=>pageOfBook(viewNo-1);
@@ -6050,8 +6059,8 @@ function cameraMove(t,p,x,y,rw,rh,weight,groundY,id){
    refresh.lastChild.textContent='Back';
    refresh.setAttribute('aria-label','Back to Projects');
    try{
-    if(history.state?.kgDress||history.state?.kgRoyal||history.state?.kgPair){backStack=true;return}
-    history.pushState(numTape>=2?{kgPair:numTape}:numTape===1?{kgRoyal:1}:{kgDress:1},'');backStack=true
+    if(history.state?.work===numTape){returnIndex=numTape;backStack=true;return}
+    recordWork(numTape,numTape>=2?{kgPair:numTape}:numTape===1?{kgRoyal:1}:{kgDress:1});backStack=true
    }catch{}
  }
  function endTapeHistory(){
@@ -7621,7 +7630,7 @@ function kgWatch(index,auto){
  if(kgCinema.active||screening.active)return;
  finishJump();selectTape(index);actor.stop();
  const key=kgKeys[kgBank*4+index];
- try{history.pushState({kgWatch:key},'','#'+key)}catch{}
+ recordWork(kgKeys.indexOf(key),{kgWatch:key})
  kgCinema.open(key,auto,sound.getAttribute('aria-pressed')!=='true')
 }
 window.addEventListener('popstate',e=>{
@@ -7639,8 +7648,42 @@ const cutNotes=[
  ['Curio','Visual search & fit criteria','The jacket is £49.99. Can I buy it for £50?','I wanted to search from a magazine photo. A size label alone can’t tell me whether a vintage jacket will fit. My reference is a jacket I already own, measured flat.','Compare the sample prices after postage. Check which listing has the width you need and which leaves fit unknown. Open Curio to try your own photo.','Sample listings','https://curio-vintage-finder.kieragordon.chatgpt.site/'],
  ['Tillie','Shopping agent evaluation','A £34 dress passes the price filter. Checkout tells a different story.','I gave a mystery shopper a size, a budget and a stopping point. It must spot missing stock, a forced account or an over-budget total before it reaches payment.','Keep UK 8 and £50 fixed. Switch delivery from £38 to £4. Compare the two receipts. These are controlled examples and no orders are sent.','Practice checkout']
 ];
+const workKeys=[...kgKeys,'indigo','fungi','twisted','inclusive-threads','urban'];
+cutNotes.push(
+ [jobs[0],'Design, sampling and construction','What holds a pleated shoulder up?','The wadding test lost the shape. I used wire to support the folds. Compare the shoulder on the finished dress with the silhouette studies in my sketchbook.','Open Rewind for the process. The finished shoulder shows the effect. Durability in wear remains untested here.','Made garment'],
+ [jobs[1],'Fashion design and comparative AI studies','Where did the sleeve lose volume?','I moved a paper fan around the body, then developed the gathers. The edge of the made sleeve narrows sooner than the drawing. I preferred it on paper.','Follow the six illustrated looks through paper, textile and garment tests. The optional AI study shows alternatives, without a second physical fitting.','Drawing & make'],
+ [jobs[2],'Concept and fashion illustration','How does a tangle become a silhouette?','I translated overlapping lines into layers and padded shapes. Follow one outline across six illustrations, then compare the front and back technical views.','These are design studies. Construction and fit would need a physical sample.','Illustrations'],
+ [jobs[3],'Inclusive garment design','Where can a garment come apart?','I explored detachable sections in the top and skirt. Check the join against the original illustrations and technical drawings before trying the simulated movement.','The interactive model estimates drape. Wearer comfort, reach and ease of dressing need a wearer trial.','Drawings & study'],
+ [jobs[4],'Print development during my internship','What happens between the motifs?','I developed repeats from hand-drawn marks. Compare the grids and diamonds with the floral repeat, then look at the shapes left in the gaps.','These are my pattern studies for Urban Yuppi. Production, sales and wider team decisions are outside this record.','Print studies']
+);
+let closingWork=null,launching=false,returnIndex=-1;
+function recordWork(i,state={}){
+ returnIndex=i;const slot=workKeys.indexOf(location.hash.slice(1));
+ const next={...state,work:i,origin:slot>=0?history.state?.origin:location.hash};
+ history[slot>=0?'replaceState':'pushState'](next,'','#'+workKeys[i])
+}
+function collectionClosed(i,back=true){
+ if(closingWork?.i===i)closingWork=null;
+ if(back&&history.state?.work===i)history.back()
+}
+function markCollection(i,close){
+ closingWork={i,close};recordWork(i)
+}
+function launchWork(i,auto=false){
+ const base=i<8?'projects':'fashion';
+ if(quick.open)quick.close();
+ launching=true;
+ try{
+ if(chapter!==base)begin(base);
+ finishJump();
+ if(i<8){
+   kgFlip(+(i>=4),i%4);
+   if(i>=3)kgWatch(i%4,auto);else screening.choose(i,true)
+ }else cells[i-8].click()
+ }finally{launching=false}
+}
 const quick=document.createElement('dialog');quick.id='kgIndex';quick.setAttribute('aria-label','Kiera Gordon, selected work');
-quick.innerHTML='<section class="idxSheet"><header><span>Kiera Gordon &nbsp; / &nbsp; Creative prompt engineer</span><button type="button" id="idxClose">Close ×</button></header><main><article><p class="iKicker">Selected work</p><h2 id="iName"></h2><p id="iBy"></p><h3 id="iProblem"></h3><p id="iDecision"></p><p id="iTest"></p><footer><button id="iPlay"></button><a id="iLive" target="_blank" rel="noopener">Open project</a></footer></article><nav aria-label="Choose a case study"></nav></main><address>Edinburgh, UK <a href="mailto:kieragordn@gmail.com">kieragordn@gmail.com</a></address></section>';
+quick.innerHTML='<section class="idxSheet"><header><span>Kiera Gordon &nbsp; / &nbsp; Fashion &amp; AI</span><button type="button" id="idxClose">Close ×</button></header><main><article><p class="iKicker">Selected work</p><h2 id="iName"></h2><p id="iBy"></p><h3 id="iProblem"></h3><p id="iDecision"></p><p id="iTest"></p><footer><button id="iPlay"></button><a id="iShare" target="_blank" rel="noopener">Project link ↗</a><a id="iLive" target="_blank" rel="noopener">Open project</a></footer></article><nav aria-label="Choose a case study"></nav></main><address>Edinburgh, UK <a href="mailto:kieragordn@gmail.com">kieragordn@gmail.com</a></address></section>';
 document.body.append(quick);
 const idx=sel=>quick.querySelector(sel);
 let caseId=0;
@@ -7649,39 +7692,52 @@ function caseAt(i){
  const [name,by,question,decision,test,type,link]=cutNotes[i];
  idx('#iName').textContent=name;idx('#iBy').textContent=by;
  idx('#iProblem').textContent=question;idx('#iDecision').textContent=decision;idx('#iTest').textContent=test;
- idx('#iPlay').textContent='Play tape '+num(i);
+ idx('#iPlay').textContent=i<8?'Play tape '+num(i):'View collection';
+ idx('#iShare').href='#'+workKeys[i];
+ idx('#iShare').setAttribute('aria-label','Open permanent link for '+name+' in a new tab');
  idx('#iLive').hidden=!link;if(link)idx('#iLive').href=link;else idx('#iLive').removeAttribute('href');
  for(const b of quick.querySelectorAll('[data-study]'))b.setAttribute('aria-pressed',String(+b.dataset.study===i));
 }
-for(const i of [0,1,5,6,3,4,7,2]){
- const b=document.createElement('button');b.type='button';b.dataset.study=i;
- b.innerHTML='<small>'+num(i)+'</small><span>'+cutNotes[i][0]+'</span><em>'+cutNotes[i][5]+'</em>';
- b.onclick=()=>{caseAt(i); if(innerWidth<760)idx('article').scrollIntoView({block:'start'})};
- idx('nav').append(b)
+for(const i of [0,8,1,9,5,10,6,11,3,12,4,7,2]){
+ const row=document.createElement('div'),b=document.createElement('button'),notes=document.createElement('button');
+ b.type='button';b.dataset.study=i;
+ b.innerHTML='<small>'+(i<8?'V':'F')+num(i%8)+'</small><span>'+cutNotes[i][0]+'</span><em>'+cutNotes[i][5]+'</em>';
+ b.onclick=()=>{caseAt(i);launchWork(i,true)};
+ notes.type='button';notes.dataset.notes=i;notes.textContent='Notes';notes.setAttribute('aria-label','Decision and evidence for '+cutNotes[i][0]);
+ notes.onclick=()=>{caseAt(i);idx('article').focus();idx('article').scrollIntoView({block:'nearest'})};
+ row.append(b,notes);idx('nav').append(row)
 }
+idx('article').tabIndex=-1;
 const idxBtn=el('kgRead');
-function openIndex(i){
- caseAt(i);quick.showModal();quick.scrollTop=0;idx('#idxClose').focus({preventScroll:true})
+function openIndex(i,back=false){
+ if(location.hash!=='#index')history.pushState({idx:true},'','#index');
+ caseAt(i);if(!quick.open)quick.showModal();quick.scrollTop=0;
+ if(back){const b=idx('[data-study="'+i+'"]');b.focus();b.scrollIntoView({block:'nearest'})}
+ else idx('#idxClose').focus({preventScroll:true})
 }
-idxBtn.onclick=()=>openIndex(chapter==='projects'?kgBank*4+tapeChoice:0);
+idxBtn.onclick=()=>openIndex(chapter==='projects'?kgBank*4+tapeChoice:chapter==='fashion'?selected+8:0);
 idx('#idxClose').onclick=()=>quick.close();
+quick.addEventListener('close',()=>{if(!quick.open&&location.hash==='#index'){
+ if(history.state?.idx)history.back();else history.replaceState(null,'','#'+(chapter||'home'));
+ idxBtn.focus({preventScroll:true})
+}});
 quick.addEventListener('keydown',e=>e.stopPropagation());
 quick.addEventListener('click',e=>{if(e.target===quick)quick.close()});
-idx('#iPlay').onclick=()=>{
- quick.close();if(chapter!=='projects')begin('projects');finishJump();kgFlip(+(caseId>=4),caseId%4);
- if(caseId>=3)kgWatch(caseId%4,true);else screening.choose(caseId,true)
-};
+idx('#iPlay').onclick=()=>launchWork(caseId,true);
+window.addEventListener('popstate',()=>{
+ const key=location.hash.slice(1),i=workKeys.indexOf(key);
+ if(closingWork&&closingWork.i!==i)closingWork.close();
+ if(key==='index'){openIndex(returnIndex>=0?returnIndex:caseId,true);return}
+ if(quick.open)quick.close();
+ if(i>=8&&i!==11&&closingWork?.i!==i)launchWork(i);
+ if(i<0&&['home','projects','fashion','contact',''].includes(key)&&chapter!==(key==='home'?'':key)&&!screening.active)begin(key==='home'?'':key)
+});
 window.addEventListener('load',()=>{
- if(chapter)return;
- const hash=location.hash.slice(1),i=kgKeys.indexOf(hash);
- if(!hash||hash==='home')return;
- if(hash==='inclusive-threads'){enterStudy(false);return}
+ const hash=location.hash.slice(1),i=workKeys.indexOf(hash);
  if(hash==='index'){openIndex(0);return}
- if(hash==='fashion'||hash==='contact'){begin(hash);return}
- if(i<0&&hash!=='projects')return;
- begin('projects');kgFlip(+(i>=4),Math.max(0,i%4));
- if(i>=3){try{history.replaceState(null,'','#projects')}catch{}kgWatch(i%4,false)}
- else if(i>=0){finishJump();selectTape(i);tapes[i].focus({preventScroll:true})}
+ if(i<0){if(['fashion','contact','projects'].includes(hash))begin(hash);return}
+ if(history.state?.work!==i)history.replaceState(null,'',i<8?'#projects':'#fashion');
+ launchWork(i)
 },{once:true});
 
 
@@ -7756,7 +7812,7 @@ function mount(){
   return epoch
  }
  function restore(focus=true){
-  if(!current)return;reset();managed.abort();current=null;tap.inert=false;
+  if(!current)return;collectionClosed(8,focus);reset();managed.abort();current=null;tap.inert=false;
   if(zoom.open)zoom.close();root.remove();
   for(const [node,visibility,inert,transform,opacity] of store){node.style.visibility=visibility;node.inert=inert;node.style.transform=transform;node.style.opacity=opacity}
   if(chapter==='fashion'){
@@ -7764,7 +7820,7 @@ function mount(){
     if(focus)cells[0].focus({preventScroll:true})
   }
  }
- current={restore};
+ current={restore};markCollection(8,()=>restore(true));
  if(typeof jumpJob!=='undefined'&&jumpJob)finishJump();
  focusFrame(0);actor.stop();
  for(const n of originals)n.inert=true;
@@ -8526,8 +8582,8 @@ function mount(){
    if(mode==='lighting')enterWall(false);else if(mode==='entrance')land(true);else if(mode==='wall'&&showAll){cancelHanging();actBtn('start').focus({preventScroll:true})}
  }
  function exit(where){
-  restore(true);
-  if(where==='nextProject')showFashion(1);
+  restore(where==='return');
+  if(where==='nextProject')cells[1].click();
   if(where==='book')showFashion(0)
  }
  function handle(e){
@@ -8670,7 +8726,7 @@ document.addEventListener('click',event=>{
  const fromPrevious=hit.id==='turnProject'&&collection===4&&shelf.open;
  if(hit!==cells[0]&&!(hit.id==='fashionOpen'&&selected===0)&&!fromPrevious)return;
  event.preventDefault();event.stopImmediatePropagation();startMotor();
- if(fromPrevious){collection=0;shelf.close();strip.scrollTop=0}
+ if(fromPrevious){closingWork=null;collection=0;shelf.close();strip.scrollTop=0}
  mount()
 },true)
 })();
@@ -9015,7 +9071,7 @@ function enter(){
  if(jumpJob)finishJump();
  active=true;
  const root=document.createElement('section');
- root.id='ftFold26';root.setAttribute('aria-label','Fungi Takeover by Kiera Gordon');
+ markCollection(9,()=>cleanup());root.id='ftFold26';root.setAttribute('aria-label','Fungi Takeover by Kiera Gordon');
  root.innerHTML='<style>'+css+'</style>'+markup;
  const q=s=>root.querySelector(s),op=k=>q('[data-op="'+k+'"]');
  const intro=q('.ft-intro'),body=q('.ft-body'),foot=q('.ft-foot'),cover=q('.ft-cover'),caption=q('.ft-caption'),stageArt=q('.ft-art'),tools=q('.ft-tools'),dlg=q('dialog'),zoom=q('.ft-zoom'),scrollbox=q('.ft-scroll');
@@ -9035,7 +9091,7 @@ function enter(){
  function focusQuietly(btn){btn.focus({preventScroll:true});if(!btn.matches(':focus-visible')||btn===op('skip')||btn===op('exit'))btn.classList.add('ft-focus');btn.addEventListener('blur',()=>btn.classList.remove('ft-focus'),{once:true})}
  function cleanup(focus=true){
   if(!active)return;
-  active=false;epoch++;cancelAnimationFrame(anim);cancelAnimationFrame(layout);ctl.abort();
+  collectionClosed(9,focus);active=false;epoch++;cancelAnimationFrame(anim);cancelAnimationFrame(layout);ctl.abort();
   if(dlg.open)dlg.close();root.remove();actor.stop();
   for(const [e,v,i] of originalState){e.style.visibility=v;e.inert=i;e.getAnimations().filter(a=>a.id==='ft-reel').forEach(a=>a.cancel())}
   if(chapter==='fashion'){setSlide(42);strip.scrollTop=prior;focusFrame(1);actor.play();if(focus)cells[1].focus({preventScroll:true})}
