@@ -160,9 +160,9 @@ function tween(next,d=820,done){
  frame(at)
 }
 const categories=[
- ['The shoulder','I designed this outfit for a wheelchair user. The shoulder and side seams detach to give the wearer a choice of ways into the top.','One tug here opens the shoulder.','See the real shoulder',6,3],
- ['The skirt','I opened the skirt down one side so it could lie flat first, then fasten around the wearer while seated.','I can open this one without touching the top.','See the cut',6,0],
- ['Two strips','I wanted less friction during a transfer. I used two narrow silk strips down the back and kept the rest of the skirt in the main fabric.','Those two pale lines? Silk. Look at the drawing.','Compare the back',6,2]
+ ['The shoulder','I designed this outfit for a wheelchair user. The shoulder and side seams detach to give the wearer a choice of ways into the top.','One tug here opens the shoulder.','See the shoulder drawing',6,3],
+ ['The skirt','I opened the skirt down one side so it could lie flat first, then fasten around the wearer while seated.','I can open this one without touching the top.','See the skirt drawing',6,0],
+ ['Two strips','I wanted less friction during a transfer. I used two narrow silk strips down the back and kept the rest of the skirt in the main fabric.','Those two pale lines? Silk. Look at the drawing.','See the silk placement',6,2]
 ]
 function select(i){
  $('#why').hidden=false;stage.dataset.reveal='false'
@@ -294,7 +294,7 @@ function ask(){
 $('#guide').onclick=ask
 $('#greet').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();ask()},true)
 all('[data-part]').forEach((b,i)=>b.onclick=()=>choose(i))
-$('#evidence').onclick=()=>go(book,photoIndex)
+$('#evidence').onclick=()=>book===6?proof(part,2,false):go(book,photoIndex)
 function spin(v){disturb();tween([state[0]+v,...state.slice(1)],380,checkBack)}
 $('#left').onclick=()=>spin(-.65);$('#right').onclick=()=>spin(.65)
 $('#plus').onclick=()=>{disturb();let z=state[3]>1.15;tween([...state.slice(0,3),z?1:1.64,z?0:(part===0?.59:-.42)])}
@@ -382,13 +382,13 @@ const paths=[
  [
  ["A skirt you can put on seated?","I wanted the length of a full skirt. How could the wearer get into it without having to step through a closed waistband?",seat,"full",7,.62,.56],
  ["Keep the long line.","I drew the skirt as a single dark shape under a short, geometric top. There’s no obvious opening in the front illustration.",illustration,"second",11,.77,.61],
- ["Start flat.","I designed one side to open from waist to hem. Laid flat, the skirt could wrap around the wearer and fasten while seated. The line on the flat shows where the edge runs.",drawing,"flats skirt",2,.65,.57],
+ ["Open the skirt.","I designed one side to open from waist to hem. Laid flat, the skirt could wrap around the wearer and fasten while seated. The line on the flat shows where the edge runs.",drawing,"flats skirt",2,.65,.57],
  ["The seated shape.","In the photograph, the skirt folds across the knees and falls towards the boots. This view records the silhouette. The wrapping sequence is reconstructed from the brief.",seat,"full",null,.62,.61]
  ],
  [
  ["Why two strips?","A transfer brought up a different question. Where could I use silk to help reduce friction while keeping most of the skirt in the main fabric?",rear,"close",3,.55,.43],
  ["Turn the drawing over.","The front looks almost entirely black. At the back, two fine lines start at the waist and spread apart as the skirt widens.",illustration,"reverse",null,.62,.56],
- ["Trace the pair.","The back flat marks the two strips separately. Follow them towards the hem. The space between them stays in the main fabric.",drawing,"flats silk",4,.58,.53],
+ ["Two silk strips.","The back flat marks the two strips separately. Follow them towards the hem. The space between them stays in the main fabric.",drawing,"flats silk",4,.58,.53],
  ["Two lines in silk.","Both strips are visible on the finished skirt. Reducing friction was my intention. I don’t have a measured result to show for it.",rear,"close",null,.55,.62]
  ]
 ]

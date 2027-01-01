@@ -2357,7 +2357,7 @@ body[data-chapter=fashion] #set.landed #itJump{font-size:clamp(14px,1.1vw,17px);
         <i class="leftSpeaker"></i><i class="rightSpeaker"></i>
         <div class="tubeRim">
           <div class="picture" id="glass"><div id="pair" hidden><div id="pairScene"></div></div><div id="royal" hidden role="region" aria-label="Royal Mile Shadows interactive film">
-  <span class="kgRouteMode" aria-hidden="true"></span><iframe data-rid="tourHome" title="Royal Mile Shadows tour homepage" scrolling="no" hidden></iframe>
+  <span class="kgRouteMode"></span><iframe data-rid="tourHome" title="Royal Mile Shadows tour homepage" scrolling="no" hidden></iframe>
   <div data-rid="walk" hidden>
     <div data-rid="cinema">
       <video data-rid="film" muted playsinline disablepictureinpicture preload="none"></video>
@@ -2413,13 +2413,13 @@ body[data-chapter=fashion] #set.landed #itJump{font-size:clamp(14px,1.1vw,17px);
   </div>
   <div data-rid="route" hidden>
     <div data-rid="map">
-      <canvas data-rid="atlas" tabindex="0" aria-label="Map of the seven stops. Use arrow keys to pan, plus and minus to zoom, or choose a stop from the list."></canvas>
+      <canvas data-rid="atlas" tabindex="0" aria-label="Simulated GPS map of the seven stops. Outdoor triggers are unverified. Use arrow keys to pan, plus and minus to zoom, or choose a stop from the list."></canvas>
       <div class="scale"></div>
       <div class="r-zoom"><button type="button" data-rid="plus" aria-label="Zoom in">+</button><button type="button" data-rid="minus" aria-label="Zoom out">−</button><button type="button" data-rid="fit" aria-label="Fit whole route">Fit</button><button type="button" data-rid="expand" hidden></button></div>
       <a class="r-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
     </div>
     <div data-rid="liveTest">
-     <div class="r-file">GPS simulation</div>
+     <div class="r-file">Simulated GPS · Outdoor test pending</div>
      <div class="r-proof">
       <div data-rid="fixTitle"></div>
       <div data-rid="fixMain"></div>
@@ -2427,7 +2427,7 @@ body[data-chapter=fashion] #set.landed #itJump{font-size:clamp(14px,1.1vw,17px);
      <div data-rid="fixDetail"></div>
     </div>
     <div data-rid="gps" hidden>
-     <div class="r-file">GPS simulation</div>
+     <div class="r-file">Simulated GPS · Outdoor test pending</div>
      <div data-rid="verdict" aria-live="polite"></div>
      <button data-rid="audition" aria-label="Hear what the correct location unlocks" type="button" hidden>▶ Play scene</button>
      <button type="button" data-fix="0">1 · Mercat Cross</button>
@@ -3779,7 +3779,22 @@ const rotor=e=>{
 window.addEventListener('wheel',rotor,{passive:false});
 el('prevPicture').addEventListener('click',()=>next(-1));
 el('nextPicture').addEventListener('click',()=>next(1));
-for(const v of visits)v.addEventListener('click',e=>begin(v.dataset.go,e.detail===0));
+function visitChapter(key){
+ // A chapter choice owns its history entry. Never let a tape eject pop it asynchronously.
+ if(screening.active)screening.depart();
+ if(kgCinema.active){kgPop=true;try{kgCinema.close()}finally{kgPop=false}}
+ if(location.hash!=='#'+key)history.pushState(null,'','#'+key);
+ begin(key);
+ const job=command,from=document.activeElement;
+ function land(){
+   if(job!==command||location.hash!=='#'+key||(from!==document.activeElement&&document.activeElement!==document.body))return;
+   if(!bundle.classList.contains('landed')){requestAnimationFrame(land);return}
+   const dest=key==='projects'?tapes[tapeChoice]:key==='fashion'?cells[selected]:el('postbox').querySelector('.connection:not([hidden]) [data-address]');
+   dest?.focus({preventScroll:true})
+ }
+ land()
+}
+for(const v of visits)v.addEventListener('click',()=>visitChapter(v.dataset.go));
 refresh.addEventListener('click',e=>screening.first?screening.eject():begin('',e.detail===0));
 tilt.addEventListener('click',e=>{
  if(chapter){e.stopImmediatePropagation();begin('');return}
@@ -4924,7 +4939,7 @@ const media={"film/s1": "media/38a0d9f9ebcbab87ca2b.mp4", "rose/s1": "media/12ba
  const lines={
   before:'The first cut asks us to find a landmark.',
   after:'The new cut gives us someone to find.',
-  walk:'On the street, your location starts each scene.',
+  walk:'GPS is simulated here. Outdoor triggers are unverified.',
   map:'At home, pick a stop on the map.'
  };
  const voice=key=>{
@@ -4966,7 +4981,7 @@ const media={"film/s1": "media/38a0d9f9ebcbab87ca2b.mp4", "rose/s1": "media/12ba
   compare:'The map handles directions. The first line can get straight to Nell.',
   voice:'Kiera blended two Kokoro voices per narrator. Switch the voice and the film retimes itself.',
   crop:'The automatic phone crop lost an eye. Kiera shifted the frame to keep Nell’s gaze.',
-  gps:'Two stops are only 28 m apart. Test which one should start the scene at Mary King’s Close.'
+  gps:'Simulated here. Outdoor triggering is unverified. Two stops are only 28 m apart. Test which one should start the scene at Mary King’s Close.'
  };
  function reframe(i){
    selected(cropButtons,i);
@@ -5120,7 +5135,7 @@ const media={"film/s1": "media/38a0d9f9ebcbab87ca2b.mp4", "rose/s1": "media/12ba
    const spoken=talk.find(r=>r.a<=t&&t<r.b);
    const text=spoken?actor.cue(spoken.action,t-spoken.a).text:cut==='choice'?'Two knocks or the red scarf?':cut==='glass'||cut==='knock'?'Seven stops. One disappearance.':'';
    if(beat===cut&&!force){if(lastWord!==text)sayLine(text);if(isMap())showFix(t,false);return}
-   const wasMap=isMap();beat=cut;root.dataset.beat=cut;root.querySelector('.kgRouteMode').textContent=cut==='site'?'On foot  /  GPS starts the audio':'At home  /  Watch the reels';
+   const wasMap=isMap();beat=cut;root.dataset.beat=cut;root.querySelector('.kgRouteMode').textContent=cut==='site'?'Simulated GPS · field test pending':'At home  /  Watch the reels';
    tourPage.hidden=cut!=='site'&&cut!=='home';
    if(!tourPage.hidden){
      fitSite();const doc=tourPage.contentDocument;
@@ -5388,7 +5403,7 @@ const media={"film/s1": "media/38a0d9f9ebcbab87ca2b.mp4", "rose/s1": "media/12ba
        ['Back to the photograph','Start again','s1',70,()=>scene('hook')],
        ['Other ending',other==='appeal'?'Knock once':'Stay silent',other==='appeal'?'knock':'silence',65,()=>scene(other)])
    }else if(mode==='map'){
-     copyTitle('MAP  /  07 STOPS');onMap()
+     copyTitle('MAP · GPS SIMULATION');onMap()
    }else if(mode==='stop'){
      copyTitle('STOP  0'+(stopNo+1)+'  /  07')
    }
@@ -5410,7 +5425,7 @@ const media={"film/s1": "media/38a0d9f9ebcbab87ca2b.mp4", "rose/s1": "media/12ba
    }
    if(mode==='gps'){scene('gps',false);simulate(2);return}
    if(mode==='voice')sayLine(narrator?'Finn blends George and Daniel. Choose Rose to hear the difference.':'Rose blends Emma and Isabella. Choose Finn to hear the difference.');
-   if(mode==='map')sayLine('Choose a stop to hear its full scene.'); 
+   if(mode==='map')sayLine('Simulated GPS · Outdoor triggers unverified. Choose a stop.'); 
    label()
  }
  const snapshot = ()=>({mode,index,offset:local(),playing:playing||!$('wind').hidden,finished,path,ending,stopNo});
@@ -6025,6 +6040,10 @@ function enterStudy(push=true){
  const frame=itFrame=document.createElement('iframe');
  frame.title='Inclusive Threads — garment study and drawings';
  frame.src='inclusive-threads.html'+(motion.matches?'?still':'')+(sound.hidden||sound.getAttribute('aria-pressed')!=='true'?'#silent':'');
+ frame.addEventListener('load',()=>{
+   const back=frame.contentDocument?.getElementById('return');
+   if(back&&frame===itFrame)back.textContent='← '+backTo(11)
+ });
  frame.allow='autoplay';inclusive.replaceChildren(frame);
  inclusive.showModal();frame.focus();
  if(push)recordWork(11,{itStudy:true})
@@ -6051,7 +6070,7 @@ el('itJump').onclick=()=>cells[selected].click();
 function showFashion(i){
  if(i===1){finishJump();cells[1].click();return}
  if(i!==3)markCollection(i+8,()=>shelf.close());
- if(i===3){kgTwist.stop();enterStudy();return}
+ if(i===3){closingWork=null;kgTwist.stop();enterStudy();return}
  if(i!==2)kgTwist.stop();
  collection=i;focusFrame(i,true);
  el('chapterText').textContent='FASHION   '+num(i)+' / 05';
@@ -6066,6 +6085,8 @@ function showFashion(i){
    b.append(im);b.addEventListener('click',()=>pageOfBook(k));tray.append(b)
  }
  pageOfBook(0,true);motor(0);
+ el('backRoll').textContent='← '+backTo(i+8);
+ for(const b of shelf.querySelectorAll('#kgTwist [data-action=back],#kgTwist [data-action=exit]'))b.textContent='← '+backTo(i+8);
  if(i===2){el("bookLine").textContent="Six illustrations by Kiera Gordon";kgTwist.open()}
  if(!shelf.open)shelf.showModal();
  shelf.scrollTop=0;
@@ -6334,7 +6355,9 @@ function cameraMove(t,p,x,y,rw,rh,weight,groundY,id){
  let backStack=false;
  function startTapeHistory(){
    refresh.lastChild.textContent='Back';
-   refresh.setAttribute('aria-label','Back to Projects');
+   const toIndex=location.hash==='#index'||history.state?.origin==='#index';
+   refresh.setAttribute('aria-label',toIndex?'Back to Index':'Back to Projects');
+   el('backTapes').lastChild.textContent=toIndex?'Eject to Index':'Eject tape';
    try{
     if(history.state?.work===numTape){returnIndex=numTape;backStack=true;return}
     recordWork(numTape,numTape>=2?{kgPair:numTape}:numTape===1?{kgRoyal:1}:{kgDress:1});backStack=true
@@ -6410,7 +6433,7 @@ function cameraMove(t,p,x,y,rw,rh,weight,groundY,id){
    tilt.focus({preventScroll:true});tilt.click()
  });
  for(const b of [el('hardEject'),returnKey])b.addEventListener('click',eject);
- return {get active(){return pressed()},get first(){return pressed()},choose,cancel:clear,eject,settle,refit,toggle:()=>{if(mode==='playing')screen.toggle();else settle()}}
+ return {get active(){return pressed()},get first(){return pressed()},choose,cancel:clear,depart(){backStack=false;restore()},eject,settle,refit,toggle:()=>{if(mode==='playing')screen.toggle();else settle()}}
 }
 
 function makeChannel(){
@@ -6621,12 +6644,12 @@ function result(files){
  if(files.some(f=>f.confirmed&&!f.available))return 'Import Error';
  if(files.some(f=>!f.confirmed||!['PowerPoint','Transcript'].includes(f.kind))||
     new Set(files.map(f=>f.kind)).size!==files.length)return 'Needs Match Review';
- return confirmed('PowerPoint')?(confirmed('Transcript')?'Ready for Note Generation':'Waiting for Transcript'):'Waiting for PowerPoint'
+ return confirmed('PowerPoint')?(confirmed('Transcript')?'Ready for review':'Waiting for Transcript'):'Waiting for PowerPoint'
 }
 document.addEventListener('kg-source-check',e=>{e.detail.out=result(e.detail.files)});
 const lesson={hire:60,ticket:10,guest:4};
 function solve(state,{hire,ticket,guest}){
- if(state!=='Ready for Note Generation'||!Number.isFinite(guest)||guest>=ticket)return null;
+ if(state!=='Ready for review'||!Number.isFinite(guest)||guest>=ticket)return null;
  const net=ticket-guest, minimum=Math.ceil(hire/net), guess=Math.ceil(hire/ticket);
  return {minimum,net,guess,short:hire-guess*net}
 }
@@ -6835,7 +6858,7 @@ function frame(s){
      const miss=mode==='hold'||mode==='missing',n=miss?'07':'06';
      const inner=mode==='pack'?
        '<div class="pgNote">WEEK 06 &nbsp; / &nbsp; SAMPLE STUDY PACK</div><div class="pgInk">10 tickets cover costs.</div><div class="pgSource"><b>SLIDE 02 &nbsp; / &nbsp; £60 HIRE · £10 TICKET</b>£60 ÷ (£10 − £4) = 10 tickets</div><div class="pgSource"><b>TRANSCRIPT 06 &nbsp; / &nbsp; 01:25</b>“We also pay £4 for each guest who attends.”</div>':
-       '<div class="pgH">Week '+n+'. '+(miss?'Pricing':'Break-even')+'</div>'+file('Slides '+n+'.pptx','Confirmed')+file('Transcript '+n+'.vtt',miss?'Missing':mode==='review'?'Review file':'Confirmed')+'<div class="pgNote">Transcript required for this module.</div>'+(mode==='missing'?'':mode==='review'?'<div class="pgKey" style="float:right;margin-top:19px">Confirm match</div>':'<div class="pgStamp">'+(miss?'Waiting for Transcript':'Ready for Note Generation')+'</div>')+(mode==='hold'?'<div class="pgNote" style="margin-top:18px">0 files generated. No guesses.</div>':'');
+       '<div class="pgH">Week '+n+'. '+(miss?'Pricing':'Break-even')+'</div>'+file('Slides '+n+'.pptx','Confirmed')+file('Transcript '+n+'.vtt',miss?'Missing':mode==='review'?'Review file':'Confirmed')+'<div class="pgNote">Transcript required for this module.</div>'+(mode==='missing'?'':mode==='review'?'<div class="pgKey" style="float:right;margin-top:19px">Confirm match</div>':'<div class="pgStamp">'+(miss?'Waiting for Transcript':'Ready for review')+'</div>')+(mode==='hold'?'<div class="pgNote" style="margin-top:18px">0 files generated. No guesses.</div>':'');
      desk.innerHTML=bar(mode==='pack'?'For review':'Lecture queue')+'<i class="pgClip"></i><div class="pgArea">'+inner+'</div>';
      p.postmark=desk.querySelector('.pgStamp')
    }
@@ -7259,7 +7282,8 @@ window.KGscenes.film={html,lines,frame,init,rewind}
 .curio .cr-controls button{border:1px solid;padding:11px;flex:1;font-size:22px}
 .curio .cr-controls button[aria-pressed=true]{color:var(--cr-butter);background:var(--cr-red)}
 .curio .cr-ref{font:600 22px/1.3 crDM,Arial;margin:0 0 5px}
-.curio .cr-compare .cr-row{height:91px;font-size:20px}
+.curio .cr-compare .cr-row{height:91px;font-size:20px;line-height:1.08}
+.curio .cr-compare .cr-row em{line-height:1.05}
 .curio .cr-compare .cr-row strong{font-size:21px;letter-spacing:-.4px}
 .curio .cr-compare .cr-row img{height:86px}
 .curio .cr-feedback{font:italic 25px/1.02 crInk,Georgia;letter-spacing:-.6px;margin-top:9px;color:var(--cr-red)}
@@ -7290,7 +7314,7 @@ window.KGscenes.film={html,lines,frame,init,rewind}
     const measure=width==null?'No width':width+' cm';
     const title=['Vinted','eBay','Vinted'][i]+' · UK 8 · '+measure;
     const text=full?title:'UK 8 · '+measure;
-    const verdict=status==='Unknown'?'Check width':status==='Within fit'?'Fit OK · check condition':status;
+    const verdict=status==='Unknown'?'Check width':status==='Within fit'?'Width matches · overall fit unknown':status;
     return '<div class="cr-row'+(full&&status==='Within fit'?' cr-hit':'')+'">'+img(n)+'<div><strong>'+text+'</strong>£'+price+' + £'+post+' post<br><em>£'+total+' · '+verdict+'</em></div></div>';
   }).join('');
   const html=`<style>${styles}</style>
@@ -7486,7 +7510,7 @@ function init(s){
  p.move=m=>{s.direct(m);p.flash=m;p.fade=performance.now()+1090;p.update()};
  p.buttons.forEach(b=>{b.onclick=()=>{if(!s.done)return;let m=b.dataset.m;
  if(m==='reset'){p.run=null;p.q=[];p.flash='';p.update();s.fx('click');s.say('Pick 1–3 moves, then press Run.');return}
- if(m==='play'){if(!p.q.length)return;p.run={at:performance.now(),i:0};p.update();s.say('Take '+(++p.cut)+'. Action.');return}
+ if(m==='play'){if(!p.q.length)return;p.run={at:performance.now(),i:0};p.update();p.remote.querySelector('[data-m=reset]').focus({preventScroll:true});s.say('Take '+(++p.cut)+'. Action.');return}
  if(p.q.length>=3)p.q=[];p.q.push(m);p.move(m);s.say(p.q.length===3?'Ready. Run your sequence or pick a new first move.':'Press Run to play your moves together.')
  }});
  p.update()
@@ -7630,6 +7654,16 @@ function buildTheatre(createTilt,sprites,titles,playlist,onExit){
  const shadow=container.attachShadow({mode:'open'});shadow.innerHTML=PLAYER_MARKUP;
  const $=id=>shadow.getElementById(id), dialog=$('room'), stage=$('stage'),wrap=$('wrap'),root=$('scene'),audio=$('soundtrack'),motion=portfolioMotion;
  const el=id=>['folio','directions','tiltWords','glass'].includes(id)?{getBoundingClientRect:()=>new DOMRect(0,0,id==='folio'?1000:0,id==='folio'?625:0)}:$(id);
+ const links=document.createElement('nav');
+ links.setAttribute('aria-label','Portfolio');
+ for(const key of ['projects','fashion','contact']){
+   const b=document.createElement('button');b.textContent=key[0].toUpperCase()+key.slice(1);
+   b.dataset.chapter=key;b.onclick=()=>visitChapter(key);links.append(b)
+ }
+ $('mute').before(links);
+ const navStyle=document.createElement('style');
+ navStyle.textContent='#strip nav{display:flex;gap:12px;justify-content:center}@media(max-width:720px){#strip{flex-wrap:wrap}#strip nav{order:1;width:100%}}@media(orientation:portrait) and (max-height:620px){#strip{position:static}#wrap{flex:1}}';
+ shadow.append(navStyle);
  let active='',scene,s,ctx,frameId,pausedForNotes,box,poseOld='',stamp=0,clock=0,override='',until=0,prev='',gameClock=0,voice='',lastTick=0,voiceID=0;
  let muted=false;
  function wake(){try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume()}catch{}}
@@ -7695,6 +7729,8 @@ function buildTheatre(createTilt,sprites,titles,playlist,onExit){
  }
  function open(id,auto=false,silent=muted){
  if(!playlist[id]||active)return;
+ $('exit').textContent='← '+backTo(3);
+ links.firstChild.hidden=backTo(3)==='Projects';
  active=id;scene=window.KGscenes[id];const item=playlist[id];
  root.className=id;root.innerHTML=scene.html;poseOld='';until=0;voice='';box=null;actor.uncache();
  s={root,t:0,playing:false,done:false,muted:silent,reduced:motion.matches,assets:item.assets,tilt,fx,say:txt=>{voice=txt;caption(txt)},direct};
@@ -7702,7 +7738,7 @@ function buildTheatre(createTilt,sprites,titles,playlist,onExit){
  $('detail').replaceChildren();for(const pair of scene.rewind){let p=document.createElement('section');for(const [i,v] of pair.entries()){let a=document.createElement(i?'p':'h3');a.textContent=v;p.append(a)}$('detail').append(p)}
  noDevice=false;audio.src=item.src;audio.onended=finish;dialog.showModal();fit();scene.init?.(s);sound(silent);actor.ready?.then(()=>{if(active===id){actor.uncache();render()}});if(auto)play();else $('start').focus({preventScroll:true});frameId=requestAnimationFrame(tick)
  }
- $('exit').onclick=close;$('play').onclick=toggle;$('start').onclick=play;$('mute').onclick=()=>{wake();sound(!muted)};$('behind').onclick=notes;$('resume').onclick=notes;$('skip').onclick=()=>{wake();finish()};
+ $('exit').onclick=close;$('play').onclick=toggle;$('start').onclick=play;$('mute').onclick=()=>{wake();sound(!muted)};$('behind').onclick=notes;$('resume').onclick=notes;$('skip').onclick=()=>{wake();finish();(root.querySelector('[data-m=jump],[data-mail],[data-cut],[data-look]')||$('play')).focus({preventScroll:true})};
  $('mute').onclick=()=>{wake();if(noDevice&&s.playing){sound(false);play()}else sound(!muted)};
  $('seek').oninput=e=>{const t=+e.target.value;if(t>=30)return finish();s.t=audio.currentTime=t;if(noDevice)epoch=performance.now()-t*1000;else sync();s.done=false;voice='';until=0;poseOld='';render()};
  dialog.oncancel=e=>{e.preventDefault();if(!$('notes').hidden)notes();else close()};
@@ -7750,7 +7786,7 @@ function kgWatch(index,auto){
 }
 window.addEventListener('popstate',e=>{
  if(kgCinema.active){kgPop=true;kgCinema.close();kgPop=false}
- else if(e.state?.kgWatch&&!screening.active){const i=kgKeys.indexOf(e.state.kgWatch);if(i>=3){if(chapter!=='projects')begin('projects');finishJump();kgFlip(i>=4?1:0,i%4);actor.stop();kgCinema.open(kgKeys[i],false,sound.getAttribute('aria-pressed')!=='true')}}
+ else if(e.state?.kgWatch&&!screening.active){const i=kgKeys.indexOf(e.state.kgWatch);if(i>=3){if(chapter!=='projects'){launching=true;try{begin('projects')}finally{launching=false}}finishJump();kgFlip(i>=4?1:0,i%4);actor.stop();kgCinema.open(kgKeys[i],false,sound.getAttribute('aria-pressed')!=='true')}}
 });
 kgFlip(0);
 const cutNotes=[
@@ -7774,14 +7810,17 @@ cutNotes.push(
 );
 let closingWork=null,launching=false,returnIndex=-1;
 function recordWork(i,state={}){
- returnIndex=i;const slot=workKeys.indexOf(location.hash.slice(1));
- const next={...state,work:i,origin:slot>=0?history.state?.origin:location.hash};
+ const slot=workKeys.indexOf(location.hash.slice(1));
+ const origin=slot>=0?history.state?.origin:location.hash;
+ returnIndex=origin==='#index'&&slot>=0?(history.state?.caller??slot):i;
+ const next={...state,work:i,origin,caller:returnIndex};
  history[slot>=0?'replaceState':'pushState'](next,'','#'+workKeys[i])
 }
 function collectionClosed(i,back=true){
  if(closingWork?.i===i)closingWork=null;
  if(back&&history.state?.work===i)history.back()
 }
+function backTo(i){return history.state?.origin==='#index'?'Index':i<8?'Projects':'Fashion'}
 function markCollection(i,close){
  closingWork={i,close};recordWork(i)
 }
@@ -7835,12 +7874,12 @@ const evidence=[
  ['Script edit and GPS simulation','Before, the opening spent 76 seconds setting up a landmark search. The 31-second edit starts with a missing sister. Rewind lets you compare the hooks. The map tests the wait rule with simulated readings.'],
  ['Team prototype','Starting with a city removes the need to know a label. The studio price preview exposes the markup before listing. These are responses to a design hypothesis. A customer interview or usability result is still needed.'],
  ['Motion direction','Compare the same instant in the two jumps. A fixed shoulder leaves the elbow and spring to carry the movement. Try repeating a move in the director controls. The same actor appears on the fashion rail.'],
- ['Scripted document checks','Test the missing transcript, a different week and a matching pair. Only the pair should reach review. A source match cannot prove the arithmetic or the summary correct.'],
+ ['Scripted document checks','Test the missing transcript, a different week and a matching pair. Only the matching pair is ready for review. A source match cannot prove the arithmetic or the summary correct.'],
  ['AI takes, human edit','Play both cuts. Hold the reaction longer, then replay it at the original pace. Listen for the moment the reply lands. The edits keep dialogue attached to its shot. There is no audience preference data.'],
  ['Sample stock','A £45 listing plus £4 postage clears £50. Lower the limit and check again. Width is only one fit check. Condition needs separate evidence before a purchase.'],
  null,
  ['Construction evidence','Page 76 compares the support tests. Inspect the edge on the fitting page against the sketch. These are working pages, without a verified dimensioned production pattern.',[['Silhouettes · 75','media/0c17ff4ee91e48336e5b.webp'],['Support · 76','media/42c524988c39550fe742.webp'],['Fitting · 79','media/72d2d1a485a711466a31.webp']]],
- ['Fashion first','Follow the outside curve from the line-up to Look 05. The optional comparator measures a projected outline. It cannot establish how the cloth will move.',[['Original line-up','media/f1b04b96625233a6aac5.webp'],['Garment page','media/8944a352b39c615e6de5.webp']]],
+ ['Fashion first','Follow the outside curve from the line-up to Look 05. The optional comparator measures a projected outline. It cannot establish how the cloth will move.',[['Original line-up','media/f1b04b96625233a6aac5.webp'],['Garment page','media/8944a352b39c615e6de5.webp'],['Look 05 · jumper flats','media/68a94ee0c8b34fe710d1.webp'],['Dress flats','media/70cbdb8d5e26a2980e1a.webp']]],
  ['Original drawings','Look 02 uses the shorter diagonal opening. Track how it leaves more of the arms wrapped in red. The technical views describe the shape. They do not establish a tested size range.',[['Six looks','media/f62edb6e140faed9ec4e.webp'],['Construction','media/17974a42424305501302.webp']]],
  ['Originals and simulation','Look at the front and back views before separating the sections. Use the flats to trace the joins if 3D is unavailable. A real dressing task would need consent and a physical sample.',[['Illustrations','inclusive/lineup.png'],['Technical flats','inclusive/flats.png']]],
  ['Internship work','Trace the black motif to the edge and compare how the spacing changes in the grid experiments. The links show my repeat development.',[['Geometry','media/c06dc19316f50b58b8eb.webp'],['Positive and negative','media/e44f063fbe4a13caddf9.webp'],['Repeat','media/80d54bcf79843f19fcae.webp']]]
@@ -7906,6 +7945,7 @@ window.addEventListener('popstate',()=>{
    openIndex(returnIndex>=0?returnIndex:caseId,true);return
  }
  if(quick.open)quick.close();
+ if(i>=0&&i<3&&!screening.active)launchWork(i);
  if(i>=8&&i!==11&&closingWork?.i!==i)launchWork(i);
  if(i<0&&['home','projects','fashion','contact',''].includes(key)&&chapter!==(key==='home'?'':key)&&!screening.active)begin(key==='home'?'':key)
 });
@@ -7998,7 +8038,7 @@ function mount(){
     if(focus)cells[0].focus({preventScroll:true})
   }
  }
- current={restore};markCollection(8,()=>restore(true));
+ current={restore};markCollection(8,()=>restore(true));actBtn('return').textContent='← '+backTo(8);
  if(typeof jumpJob!=='undefined'&&jumpJob)finishJump();
  focusFrame(0);actor.stop();
  for(const n of originals)n.inert=true;
@@ -8049,7 +8089,7 @@ function mount(){
    c.translate(-x,-y);c.clip(new Path2D(d),'evenodd');c.drawImage(img,0,0);
    if(signal.aborted)return;
    samples.set(mask,measurePhoto(mask));
-   if(mode==='rail'||mode==='entrance')project(currentYaw)
+   if(mode==='rail'||mode==='entrance'){project(currentYaw);info()}
   };img.src=data[k];
   return mask
  });
@@ -8131,6 +8171,7 @@ function mount(){
  function info(){
    track.dataset.view=pose;
    const label=outfits[pose][0],detail=staged?(W<368?'Drag · Tap for wall':'Drag to turn · Tap for sketchbook'):'Tap the dress';
+   sel('#ii-view').hidden=!samples.has(shots[pose]);
    sel('#ii-view').textContent=staged?label+'  /  '+detail:detail+' ↗';
    turn.setAttribute('aria-label',label+' view. '+(staged?'Open the sketchbook wall. Drag or use arrow keys to turn.':'Bring the dress forward.'));
    turn.title=staged?'Open the sketchbook wall':'Bring the dress forward'
@@ -8887,7 +8928,7 @@ function mount(){
  listen(window,'wheel',wheel,{capture:true,passive:false});
  listen(window,'resize',fit);listen(motion,'change',fit);
  listen(document,'click',e=>{
-   if(e.target.closest('#takeMeHome,[data-go]'))restore(false);
+   if(e.target.closest('#takeMeHome,#kgRead,[data-go]'))restore(false);
    else if(e.target.closest('[data-colour]'))fit();
  },{capture:true});
  listen(zoom,'cancel',e=>{e.preventDefault();zoom.close()});
@@ -9260,6 +9301,7 @@ function enter(){
  markCollection(9,()=>cleanup());root.id='ftFold26';root.setAttribute('aria-label','Fungi Takeover by Kiera Gordon');
  root.innerHTML='<style>'+css+'</style>'+markup;
  const q=s=>root.querySelector(s),op=k=>q('[data-op="'+k+'"]');
+ op('exit').textContent='← '+backTo(9);
  const intro=q('.ft-intro'),body=q('.ft-body'),foot=q('.ft-foot'),cover=q('.ft-cover'),caption=q('.ft-caption'),stageArt=q('.ft-art'),tools=q('.ft-tools'),dlg=q('dialog'),zoom=q('.ft-zoom'),scrollbox=q('.ft-scroll');
  const actorParts=['fetch','sole','ground','string','greet'].map($),originals=['expedition','stepper','cap'].map($);
  const originalState=[...actorParts,...originals].map(x=>[x,x.style.visibility,x.inert]);
@@ -10150,7 +10192,7 @@ function enter(){
  on(window,'keydown',key,{capture:true});on(window,'wheel',wheel,{capture:true,passive:false});
  on(window,'resize',refit);on(motion,'change',refit);
  on(document,'click',e=>{
-  if(e.target.closest('#takeMeHome,[data-go]'))cleanup(false);
+  if(e.target.closest('#takeMeHome,#kgRead,[data-go]'))cleanup(false);
   else if(e.target.closest('[data-colour]'))refit()
  },{capture:true});
  on(root,'focusin',e=>{if(e.target.matches('.ft-tools button,.ft-art button,.ft-pages button'))pause()});
