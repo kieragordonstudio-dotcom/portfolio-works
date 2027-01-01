@@ -7802,7 +7802,8 @@ const quick=document.createElement('dialog');quick.id='kgIndex';quick.setAttribu
 quick.innerHTML='<section class="idxSheet"><header><span>Kiera Gordon &nbsp; / &nbsp; Fashion &amp; AI</span><button type="button" id="idxClose">Close ×</button></header><main><article><p class="iKicker">Selected work</p><label class="kgPref"><input type="checkbox" id="quiet"> Reduce motion</label><h2 id="iName"></h2><p id="iBy"></p><h3 id="iProblem"></h3><p id="iDecision"></p><p id="iTest"></p><div id="proof"></div><footer><button id="iPlay"></button><a id="iShare" target="_blank" rel="noopener">Project link ↗</a><a id="iLive" target="_blank" rel="noopener">Open project</a></footer></article><nav aria-label="Choose a case study"></nav></main><address>Edinburgh, UK · Fashion and AI enquiries <a href="mailto:kieragordn@gmail.com">kieragordn@gmail.com</a></address></section>';
 document.body.append(quick);
 const idx=sel=>quick.querySelector(sel);
-let caseId=0;
+const indexOrder=[2,8,5,9,0,10,6,11,3,12,4,1];
+let caseId=indexOrder[0];
 function caseAt(i){
  caseId=i;proof(i);
  const [name,by,question,decision,test,type,link]=cutNotes[i];
@@ -7814,7 +7815,7 @@ function caseAt(i){
  idx('#iLive').hidden=!link;if(link)idx('#iLive').href=link;else idx('#iLive').removeAttribute('href');
  for(const b of quick.querySelectorAll('[data-study]'))b.setAttribute('aria-pressed',String(+b.dataset.study===i));
 }
-for(const i of [0,8,1,9,5,10,6,11,3,12,4,2]){
+for(const i of indexOrder){
  const row=document.createElement('div'),b=document.createElement('button'),notes=document.createElement('button');
  b.type='button';b.dataset.study=i;
  b.innerHTML='<small>'+(i<8?'V':'F')+num(i%8)+'</small><span>'+cutNotes[i][0]+'</span><em>'+cutNotes[i][5]+'</em>';
@@ -7839,7 +7840,7 @@ const evidence=[
  ['Sample stock','A £45 listing plus £4 postage clears £50. Lower the limit and check again. Width is only one fit check. Condition needs separate evidence before a purchase.'],
  null,
  ['Construction evidence','Page 76 compares the support tests. Inspect the edge on the fitting page against the sketch. These are working pages, without a verified dimensioned production pattern.',[['Silhouettes · 75','media/0c17ff4ee91e48336e5b.webp'],['Support · 76','media/42c524988c39550fe742.webp'],['Fitting · 79','media/72d2d1a485a711466a31.webp']]],
- ['Fashion first','Follow the outside curve from the line-up to Look 05. The optional comparator measures a projected outline. It cannot establish how the cloth will move.',[['Original line-up','media/8944a352b39c615e6de5.webp'],['Garment page','media/f1b04b96625233a6aac5.webp']]],
+ ['Fashion first','Follow the outside curve from the line-up to Look 05. The optional comparator measures a projected outline. It cannot establish how the cloth will move.',[['Original line-up','media/f1b04b96625233a6aac5.webp'],['Garment page','media/8944a352b39c615e6de5.webp']]],
  ['Original drawings','Look 02 uses the shorter diagonal opening. Track how it leaves more of the arms wrapped in red. The technical views describe the shape. They do not establish a tested size range.',[['Six looks','media/f62edb6e140faed9ec4e.webp'],['Construction','media/17974a42424305501302.webp']]],
  ['Originals and simulation','Look at the front and back views before separating the sections. Use the flats to trace the joins if 3D is unavailable. A real dressing task would need consent and a physical sample.',[['Illustrations','inclusive/lineup.png'],['Technical flats','inclusive/flats.png']]],
  ['Internship work','Trace the black motif to the edge and compare how the spacing changes in the grid experiments. The links show my repeat development.',[['Geometry','media/c06dc19316f50b58b8eb.webp'],['Positive and negative','media/e44f063fbe4a13caddf9.webp'],['Repeat','media/80d54bcf79843f19fcae.webp']]]
@@ -7877,7 +7878,7 @@ function openIndex(i,back=false){
  if(back){const b=idx('[data-study="'+i+'"]');b.focus();b.scrollIntoView({block:'nearest'})}
  else idx('#idxClose').focus({preventScroll:true})
 }
-idxBtn.onclick=()=>openIndex(chapter==='projects'?kgBank*4+tapeChoice:chapter==='fashion'?selected+8:0);
+idxBtn.onclick=()=>openIndex(chapter==='projects'?kgBank*4+tapeChoice:chapter==='fashion'?selected+8:indexOrder[0]);
 idx('#idxClose').onclick=()=>quick.close();
 quick.addEventListener('close',()=>{if(!quick.open&&location.hash==='#index'){
  if(history.state?.idx)history.back();else history.replaceState(null,'','#'+(chapter||'home'));
@@ -7899,7 +7900,11 @@ window.addEventListener('popstate',()=>{
      }
    })
  }
- if(key==='index'){openIndex(returnIndex>=0?returnIndex:caseId,true);return}
+ if(key==='index'){
+   // Finish the tape return before a second Index launch can reach a busy player.
+   screening.settle();
+   openIndex(returnIndex>=0?returnIndex:caseId,true);return
+ }
  if(quick.open)quick.close();
  if(i>=8&&i!==11&&closingWork?.i!==i)launchWork(i);
  if(i<0&&['home','projects','fashion','contact',''].includes(key)&&chapter!==(key==='home'?'':key)&&!screening.active)begin(key==='home'?'':key)
@@ -7907,7 +7912,7 @@ window.addEventListener('popstate',()=>{
 window.addEventListener('load',()=>{
  const hash=location.hash.slice(1),i=workKeys.indexOf(hash);
  if(hash==='tillie'){begin('projects');return}
- if(hash==='index'){openIndex(0);return}
+ if(hash==='index'){openIndex(indexOrder[0]);return}
  if(i<0){if(['fashion','contact','projects'].includes(hash))begin(hash);return}
  if(history.state?.work!==i)history.replaceState(null,'',i<8?'#projects':'#fashion');
  launchWork(i)
