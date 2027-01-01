@@ -6328,7 +6328,7 @@ function cameraMove(t,p,x,y,rw,rh,weight,groundY,id){
    if(scene.classList.contains('ready'))return;
    scene.classList.add('ready');scene.inert=false;if(numTape===1)royal.enter();if(numTape>=2)duo.enter();
    if(keyOpen)(numTape===3?again:go).focus({preventScroll:true});
-   speak(cases[numTape][0]+' loaded. Use Eject tape to go back to Projects.');
+   speak(cases[numTape][0]+' loaded. '+(backTo(numTape)==='Index'?'Use Eject to Index.':'Use Eject tape to go back to Projects.'));
  }
  function motionLoop(a,b,rate){
    cancelAnimationFrame(clock);
